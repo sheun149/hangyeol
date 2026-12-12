@@ -1,4 +1,5 @@
 build.py
 gen_icons.py
 verify_local.py
+verify_live.py
 shots/
