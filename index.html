@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EE">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한결">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>한결 — 정서 세분화 30초</title>
+<style>
+@font-face{
+  font-family:"Pretendard Variable";
+  src:url("PretendardVariable.woff2") format("woff2-variations");
+  font-weight:45 920;font-style:normal;font-display:swap;
+}
+:root{
+  --paper:#FBF6EE;
+  --paper-2:#F6EEE1;
+  --card:#FFFCF7;
+  --ink:#2B2621;
+  --ink-2:#5B544A;
+  --muted:#958C7F;
+  --line:rgba(63,54,42,.075);
+  --line-2:rgba(63,54,42,.13);
+  --sage:#7C9583;
+  --sage-deep:#54745F;
+  --sage-soft:#E9F0E7;
+  --clay:#C58A72;
+  --clay-soft:#F4E2D8;
+  --sand:#E4D5BE;
+  --sand-soft:#F1E7D6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color:var(--ink);background:#E9E3D7;
+  display:flex;align-items:flex-start;justify-content:center;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.app{
+  position:relative;width:390px;height:844px;overflow:hidden;
+  background:var(--paper);
+  background-image:
+    radial-gradient(120% 60% at 82% -6%, rgba(197,138,114,.10) 0%, rgba(197,138,114,0) 60%),
+    radial-gradient(100% 50% at 6% 4%, rgba(124,149,131,.11) 0%, rgba(124,149,131,0) 62%);
+}
+@media (min-width:420px){
+  body{padding:24px 0;background:#E4DECF}
+  .app{border-radius:34px;box-shadow:0 30px 70px -30px rgba(70,55,38,.45),0 0 0 1px rgba(70,55,38,.06)}
+}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:transparent}
+.screen.active{display:flex}
+.pad{padding-left:24px;padding-right:24px}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ── type ── */
+h1{margin:0;font-size:27px;line-height:1.36;font-weight:620;letter-spacing:-.035em}
+h2{margin:0;font-size:21px;line-height:1.42;font-weight:600;letter-spacing:-.03em}
+.eyebrow{margin:0 0 9px;font-size:12px;font-weight:560;letter-spacing:.02em;color:var(--clay)}
+.sub{margin:11px 0 0;font-size:13.5px;line-height:1.72;color:var(--ink-2);letter-spacing:-.01em}
+.slabel{margin:0;font-size:11.5px;font-weight:560;letter-spacing:.045em;color:var(--muted)}
+
+/* ── home ── */
+.home-head{display:flex;align-items:center;justify-content:space-between;padding-top:26px;height:52px}
+.brand{display:flex;align-items:center;gap:7px}
+.brand svg{width:17px;height:17px;color:var(--sage)}
+.brand span{font-size:17px;font-weight:640;letter-spacing:-.04em}
+.date{font-size:11.5px;letter-spacing:.01em;color:var(--muted)}
+.greet{padding-top:30px}
+.greet h1{font-size:29px}
+.stats{display:flex;align-items:stretch;margin-top:28px;padding-top:18px;padding-bottom:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{flex:1;display:flex;flex-direction:column;gap:3px}
+.stat + .stat{padding-left:20px;border-left:1px solid var(--line)}
+.stat b{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat b i{font-style:normal;font-size:12.5px;font-weight:500;color:var(--muted);margin-left:1px;letter-spacing:0}
+.stat em{font-style:normal;font-size:11px;letter-spacing:.04em;color:var(--muted)}
+
+.cta{
+  position:relative;display:block;width:100%;text-align:left;margin-top:26px;
+  padding:22px 22px 22px;border-radius:28px;
+  background:linear-gradient(168deg,#FFFDF8 0%,#F8F1E4 52%,#F2EADB 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -30px rgba(90,70,45,.55);
+  border:1px solid rgba(63,54,42,.06);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.cta:active{transform:scale(.985)}
+.cta-art{position:relative;height:96px;display:flex;justify-content:center;align-items:flex-end;margin:-2px 0 4px}
+.cta-art svg{width:212px;height:96px;overflow:visible}
+.cta-kicker{margin:0 0 7px;font-size:11.5px;font-weight:560;letter-spacing:.04em;color:var(--clay)}
+.cta h2{font-size:22px}
+.cta-go{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-size:13.5px;font-weight:580;color:var(--sage-deep)}
+.cta-go svg{width:15px;height:15px}
+
+.week{margin-top:30px;padding-bottom:8px}
+.home-foot{margin:26px 0 0;text-align:center;font-size:11px;letter-spacing:.02em;color:#B3A896;display:none}
+.row-between{display:flex;align-items:baseline;justify-content:space-between}
+.more{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.words-mini{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.mini-chip{display:inline-flex;align-items:baseline;gap:5px;padding:8px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:530;letter-spacing:-.01em}
+.mini-chip u{text-decoration:none;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.breadth{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:15px 18px;border-radius:20px;background:rgba(255,252,247,.7);border:1px solid var(--line)}
+.breadth-num{margin:4px 0 0;font-size:22px;font-weight:620;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.breadth-num span{font-size:11.5px;font-weight:500;color:var(--muted);margin-left:2px;letter-spacing:0}
+.dots{display:grid;grid-template-columns:repeat(8,5px);gap:6px}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--line-2)}
+.dots i.on{background:var(--sage);opacity:.85}
+
+/* ── tab bar ── */
+.tab{display:flex;align-items:center;justify-content:center;gap:64px;height:72px;padding-bottom:12px;background:linear-gradient(to top,rgba(251,246,238,.98) 55%,rgba(251,246,238,0));margin-top:auto}
+.tab-item{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--muted);font-size:10.5px;letter-spacing:.03em;min-width:52px}
+.tab-item svg{width:21px;height:21px}
+.tab-item.active{color:var(--sage-deep)}
+
+/* ── topbar ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;height:64px;padding-top:14px}
+.icon-btn{width:36px;height:36px;margin-left:-9px;display:grid;place-items:center;color:var(--ink-2);border-radius:12px}
+.icon-btn svg{width:20px;height:20px}
+.steps{display:flex;gap:5px;align-items:center}
+.steps i{display:block;width:22px;height:3px;border-radius:3px;background:var(--sand);opacity:.7}
+.steps i.on{background:var(--sage)}
+.steps i.done{background:var(--sage);opacity:.4}
+.step-txt{font-size:11px;letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ── body screen ── */
+.head{padding-top:8px}
+.head h1{font-size:26px}
+.figure-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:0 12px;min-height:0}
+.figure{width:auto;height:400px;max-height:100%}
+.fig-shape{fill:#FCF8F1;stroke:#C8B69A;stroke-width:1.25;stroke-linejoin:round}
+.part{cursor:pointer}
+.part .hit{fill:transparent}
+.part .dot{fill:#FFFDF8;stroke:#D5C4A9;stroke-width:1.2;transition:all .28s ease}
+.part .ring{fill:none;stroke:var(--sage);stroke-width:1;opacity:0;transition:opacity .3s ease}
+.part .halo{fill:var(--sage);opacity:0;transition:opacity .35s ease}
+.part.on .dot{fill:var(--sage-deep);stroke:var(--sage-deep)}
+.part.on .ring{opacity:.32}
+.part.on .halo{opacity:.12}
+.parts-row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding-top:6px}
+.pill{padding:8px 13px;border-radius:999px;font-size:12.5px;letter-spacing:-.01em;color:var(--ink-2);background:rgba(255,252,247,.65);border:1px solid var(--line);transition:all .2s ease}
+.pill.on{background:var(--sage-soft);border-color:rgba(124,149,131,.42);color:var(--sage-deep);font-weight:580}
+.selected-line{text-align:center;font-size:12.5px;color:var(--ink-2);letter-spacing:-.005em;padding-top:14px;padding-bottom:2px;min-height:20px}
+.selected-line b{font-weight:600;color:var(--sage-deep)}
+.selected-line.empty{color:var(--muted)}
+
+/* ── buttons ── */
+.foot{padding-bottom:28px;padding-top:10px}
+.btn-primary{
+  display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:18px;
+  background:var(--sage-deep);color:#FDFBF5;font-size:15px;font-weight:600;letter-spacing:-.01em;
+  box-shadow:0 14px 26px -18px rgba(84,116,95,.9);
+  transition:transform .18s ease,background .18s ease;
+}
+.btn-primary:active{transform:scale(.99)}
+.btn-primary[disabled]{background:#EAE1D2;color:#A89C8A;box-shadow:none}
+.btn-ghost{display:block;width:100%;margin-top:6px;height:40px;font-size:13px;color:var(--muted);letter-spacing:.01em}
+
+/* ── words screen ── */
+.words-head{padding-top:2px}
+.words-head h1{font-size:25px}
+.tray{padding-top:26px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slot{position:relative;height:66px;border-radius:18px;border:1px dashed var(--line-2);display:flex;align-items:center;justify-content:center;background:rgba(255,252,247,.4)}
+.slot .num{position:absolute;top:7px;left:10px;font-size:9.5px;color:#B6AB99;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.slot .w{font-size:0;color:transparent}
+.slot.filled{border:1px solid rgba(124,149,131,.35);background:var(--sage-soft);box-shadow:0 8px 18px -16px rgba(84,116,95,.8)}
+.slot.filled .num{color:rgba(84,116,95,.65)}
+.slot.filled .w{font-size:14.5px;font-weight:600;letter-spacing:-.02em;color:var(--sage-deep)}
+.tray-hint{margin:10px 0 0;font-size:11.5px;letter-spacing:.01em;color:var(--muted);text-align:center;transition:color .2s}
+.tray-hint.ok{color:var(--sage-deep);font-weight:560}
+.cats{display:flex;gap:7px;overflow-x:auto;padding-top:30px;padding-bottom:4px;scrollbar-width:none;margin:0 24px;padding-left:0;padding-right:0;mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.15) 100%);-webkit-mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.15) 100%)}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:530;letter-spacing:-.015em;color:var(--ink-2);background:rgba(255,252,247,.75);border:1px solid var(--line);transition:all .2s ease}
+.cat.on{background:var(--ink);border-color:var(--ink);color:#FBF6EE;font-weight:560}
+.wordgrid{display:flex;flex-wrap:wrap;gap:9px;padding-top:20px}
+.wchip{padding:13px 17px;border-radius:15px;background:rgba(255,252,247,.9);border:1px solid var(--line);font-size:14px;font-weight:480;letter-spacing:-.02em;color:var(--ink);transition:all .18s ease;position:relative}
+.wchip:active{transform:scale(.97)}
+.wchip.on{background:#FFF8F1;border-color:rgba(197,138,114,.55);color:#8C5339;font-weight:560;box-shadow:0 6px 16px -14px rgba(150,90,60,.9)}
+.wchip.own{border-color:rgba(124,149,131,.35);border-style:dashed}
+.wchip .ord{font-size:9.5px;color:var(--clay);margin-right:5px;font-variant-numeric:tabular-nums;vertical-align:1px}
+.wchip.write{color:var(--muted);border-style:dashed}
+.write-row{display:none;gap:8px;padding-top:12px}
+.write-field{flex:1;height:42px;border-radius:12px;border:1px solid var(--line-2);background:#FFFDF8;padding:0 13px;font:inherit;font-size:13.5px;color:var(--ink);outline:none}
+.write-field:focus{border-color:rgba(124,149,131,.6)}
+.write-add{height:42px;padding:0 15px;border-radius:12px;background:var(--sage-deep);color:#FDFBF5;font-size:13px;font-weight:600}
+.grid-note{margin:20px 0 0;font-size:11.5px;line-height:1.7;color:#A79C8A;letter-spacing:-.005em}
+.words-scroll{display:flex;flex-direction:column}
+.hintcard{margin-top:26px;display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:18px;background:rgba(124,149,131,.075);border:1px solid rgba(124,149,131,.16)}
+.hint-txt p{margin:0;font-size:12px;font-weight:580;color:var(--sage-deep);letter-spacing:-.015em}
+.hint-txt span{display:block;margin-top:3px;font-size:11px;line-height:1.55;color:#8B8275;letter-spacing:-.01em}
+.hint-btn{padding:7px 12px;border-radius:999px;background:rgba(255,253,247,.92);border:1px solid rgba(124,149,131,.3);color:var(--sage-deep);font-size:11.5px;font-weight:580;white-space:nowrap}
+.quick{margin-top:auto;padding-top:26px;padding-bottom:4px}
+.quick .words-mini{margin-top:11px}
+.qchip{display:inline-flex;align-items:baseline;gap:5px;padding:9px 14px;border-radius:999px;background:rgba(255,252,247,.75);border:1px solid var(--line);font-size:13px;font-weight:520;color:var(--ink-2);letter-spacing:-.01em}
+.qchip.on{background:#FFF8F1;border-color:rgba(197,138,114,.5);color:#8C5339;font-weight:560}
+.qchip u{text-decoration:none;font-size:10.5px;color:var(--muted)}
+
+/* ── note screen ── */
+.note-head{padding-top:6px}
+.words-line{display:flex;align-items:center;gap:11px;padding-top:26px;flex-wrap:wrap}
+.words-line b{font-size:19px;font-weight:600;letter-spacing:-.03em;color:var(--sage-deep)}
+.words-line i{width:3px;height:3px;border-radius:50%;background:var(--sand)}
+.note-box{margin-top:26px;border-radius:22px;background:rgba(255,252,247,.85);border:1px solid var(--line);padding:16px 18px;box-shadow:0 10px 26px -26px rgba(90,70,45,.6)}
+.note-box textarea{width:100%;height:76px;border:0;background:transparent;resize:none;outline:none;font:inherit;font-size:14.5px;line-height:1.75;color:var(--ink);letter-spacing:-.01em}
+.note-box textarea::placeholder{color:#B3A896}
+.note-help{margin:10px 2px 0;font-size:11.5px;color:var(--muted);letter-spacing:.005em}
+.body-echo{display:inline-flex;align-items:center;gap:6px;margin-top:24px;padding:8px 13px;border-radius:999px;background:rgba(124,149,131,.10);font-size:12px;color:var(--sage-deep);letter-spacing:-.01em}
+.body-echo svg{width:13px;height:13px}
+.privacy{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;font-size:11px;color:#A79C8A;letter-spacing:.005em}
+.examples{margin-top:32px}
+.ex-label{margin:0 0 10px;font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.ex-list{display:flex;flex-wrap:wrap;gap:7px}
+.ex{padding:8px 13px;border-radius:999px;background:rgba(255,252,247,.6);border:1px solid var(--line);font-size:12px;color:var(--ink-2);letter-spacing:-.01em;transition:background .2s}
+.ex:active{background:var(--sage-soft)}
+.privacy svg{width:12px;height:12px}
+.saved-words{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:16px}
+
+/* ── log screen ── */
+.log-head{padding-top:30px;display:flex;align-items:baseline;justify-content:space-between}
+.log-head h1{font-size:24px;letter-spacing:-.04em}
+.log-head .week{font-size:11.5px;color:var(--muted);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.card{border-radius:24px;background:linear-gradient(168deg,#FFFDF8,#F7F0E3);border:1px solid rgba(63,54,42,.06);box-shadow:0 18px 40px -34px rgba(90,70,45,.6)}
+.vocab{display:flex;padding:18px 20px 16px;gap:14px;margin-top:20px}
+.vocab-main{flex:1}
+.vocab-num{display:flex;align-items:baseline;gap:3px;margin:5px 0 0;font-size:31px;font-weight:640;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.vocab-num span{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.vocab-delta{margin:7px 0 0;font-size:11.5px;color:var(--sage-deep);letter-spacing:.005em}
+.bars4{display:flex;align-items:flex-end;gap:10px;height:84px}
+.b4{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;width:18px;height:100%}
+.b4 .v{font-size:9.5px;color:#A79C8A;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.b4 .bar{width:9px;border-radius:6px;background:var(--sand);opacity:.85}
+.b4.cur .bar{background:var(--sage)}
+.b4.cur .v{color:var(--sage-deep);font-weight:600}
+.b4 em{font-style:normal;font-size:9.5px;color:var(--muted);letter-spacing:.02em}
+.freq{margin-top:20px}
+.frow{display:flex;align-items:center;gap:10px;margin-top:11px}
+.frow .w{width:62px;font-size:12.5px;letter-spacing:-.02em;color:var(--ink-2)}
+.frow .track{flex:1;height:5px;border-radius:5px;background:rgba(63,54,42,.06);overflow:hidden}
+.frow .track i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,rgba(197,138,114,.75),rgba(197,138,114,.95))}
+.frow .n{width:16px;text-align:right;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.timeline{margin-top:22px}
+.tl{position:relative;padding-left:20px;margin-top:16px}
+.tl::before{content:"";position:absolute;left:3px;top:6px;bottom:-14px;width:1px;background:var(--line-2)}
+.tl:last-child::before{display:none}
+.tl::after{content:"";position:absolute;left:0;top:4px;width:7px;height:7px;border-radius:50%;background:var(--paper);border:1.5px solid var(--sage)}
+.tl .meta{font-size:10.5px;letter-spacing:.03em;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl .words{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tl .words span{font-size:12.5px;font-weight:520;letter-spacing:-.015em;color:var(--ink);padding:5px 10px;border-radius:9px;background:rgba(255,252,247,.9);border:1px solid var(--line)}
+.tl .memo{margin:7px 0 0;font-size:12px;line-height:1.6;color:var(--ink-2);letter-spacing:-.005em}
+.tl .memo.empty{color:#B3A896}
+
+/* ── saved ── */
+.saved{padding:0 30px;text-align:center;align-items:center;justify-content:center;flex:1;display:none}
+#s-saved.active .saved{display:flex;flex-direction:column;align-items:center;padding-top:132px}
+.done-ring{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#FDFBF4 34%,#E4EEE1 100%);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(124,149,131,.22),0 18px 36px -22px rgba(84,116,95,.5);animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both}
+.done-ring svg{width:29px;height:29px;color:var(--sage-deep)}
+@keyframes pop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.saved h2{margin-top:24px;font-size:22px}
+.saved p.lead{margin:10px 0 0;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.saved .count{margin-top:28px;display:flex;gap:0;align-items:center;justify-content:center}
+.saved .count div{min-width:112px}
+.saved .count div + div{border-left:1px solid var(--line-2)}
+.saved .count b{display:block;font-size:23px;font-weight:620;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.saved .count em{font-style:normal;font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.saved .foot-line{margin-top:26px;font-size:12px;color:var(--muted);letter-spacing:.01em}
+.next-hint{margin:auto 0 0;font-size:11.5px;color:#B3A896;letter-spacing:.01em;text-align:center}
+.saved-actions{width:100%;margin-top:14px;padding-bottom:18px}
+
+/* ── 실제 앱: 화면 꽉 채우기(폰) / 시안 프레임(데스크톱) ── */
+@media (max-width:430px){
+  body{display:block;background:var(--paper);padding:0;align-items:stretch}
+  .app{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none;margin:0 auto}
+  .home-head{padding-top:calc(26px + env(safe-area-inset-top,0px))}
+  .topbar{height:calc(64px + env(safe-area-inset-top,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
+  .tab{height:calc(72px + env(safe-area-inset-bottom,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .foot{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+  .log-foot{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+button.more{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.mini-empty{font-size:12.5px;color:var(--muted);letter-spacing:-.01em;padding:4px 0}
+.empty-note{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted);letter-spacing:-.01em}
+.empty-card{margin-top:18px;padding:24px 20px;border-radius:20px;background:rgba(255,252,247,.72);border:1px dashed var(--line-2);text-align:center}
+.empty-card p{margin:0;font-size:13px;line-height:1.75;color:var(--ink-2);letter-spacing:-.015em}
+.btn-soft{margin-top:15px;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--sage-soft);color:var(--sage-deep);font-size:12.5px;font-weight:580;border:1px solid rgba(124,149,131,.3)}
+.log-foot{margin-top:36px;text-align:center;padding-bottom:30px}
+.link-btn{font-size:11.5px;color:#A79C8A;letter-spacing:.01em;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(63,54,42,.18)}
+.foot-note{margin:9px 0 0;font-size:10.5px;color:#B3A896;letter-spacing:.01em}
+/* ── 초기화 확인 ── */
+.modal{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:0 26px}
+.modal[hidden]{display:none}
+.modal-back{position:absolute;inset:0;background:rgba(43,38,33,.34);animation:fade .2s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-card{position:relative;width:100%;max-width:320px;background:var(--card);border-radius:26px;padding:24px 22px 16px;box-shadow:0 30px 60px -30px rgba(60,45,30,.55);animation:rise .24s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes rise{from{transform:translateY(10px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal-card h2{font-size:19px;line-height:1.45}
+.modal-card .sub{margin-top:9px;font-size:12.5px;line-height:1.7}
+.modal-actions{margin-top:18px}
+.btn-danger{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:15px;background:#B4674C;color:#FDFBF5;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.btn-danger:active{transform:scale(.99)}
+/* ── 토스트 ── */
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);z-index:50;padding:11px 17px;border-radius:999px;background:rgba(43,38,33,.92);color:#FBF6EE;font-size:12.5px;letter-spacing:-.01em;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  .modal-back,.modal-card,.done-ring{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ═════════ 홈 ═════════ -->
+  <section class="screen active" id="s-home">
+    <div class="pad home-head">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M12 21V9"/><path d="M12 12c0-4 2.4-6.6 6-7-.2 4-2.4 6.4-6 7z"/><path d="M12 16c0-3.2-2-5.4-5-5.8.2 3.3 2 5.4 5 5.8z"/>
+        </svg>
+        <span>한결</span>
+      </div>
+      <div class="date" id="home-date">12월 12일 · 토요일</div>
+    </div>
+
+    <div class="scroll">
+      <div class="pad greet">
+        <p class="eyebrow" id="home-time">저녁 10시</p>
+        <h1>오늘 마음은<br>어땠어요?</h1>
+      </div>
+
+      <div class="pad stats">
+        <div class="stat"><b id="st-today">1<i>/2</i></b><em>오늘</em></div>
+        <div class="stat"><b id="st-week">7<i>회</i></b><em>이번 주</em></div>
+        <div class="stat"><b id="st-streak">5<i>일</i></b><em>연속</em></div>
+      </div>
+
+      <div class="pad">
+        <button class="cta" id="go-body">
+          <div class="cta-art">
+            <svg viewBox="0 0 212 96" fill="none">
+              <circle cx="84" cy="48" r="27" stroke="#7C9583" stroke-opacity=".55" fill="#7C9583" fill-opacity=".10"/>
+              <circle cx="128" cy="34" r="18" stroke="#C58A72" stroke-opacity=".55" fill="#C58A72" fill-opacity=".10"/>
+              <circle cx="148" cy="64" r="21" stroke="#C0A87F" stroke-opacity=".6" fill="#C0A87F" fill-opacity=".12"/>
+              <path d="M66 38c4-6 10-10 17-12" stroke="#FFFDF7" stroke-opacity=".85" stroke-width="2" stroke-linecap="round"/>
+              <path d="M116 26c3-3 7-5 11-5" stroke="#FFFDF7" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="186" cy="30" r="1.6" fill="#C58A72" fill-opacity=".45"/>
+              <circle cx="42" cy="66" r="1.3" fill="#7C9583" fill-opacity=".45"/>
+              <circle cx="160" cy="16" r="1.2" fill="#C0A87F" fill-opacity=".5"/>
+            </svg>
+          </div>
+          <p class="cta-kicker" id="cta-kicker">두 번째 기록</p>
+          <h2>지금 느낌,<br>30초만 들여다보기</h2>
+          <span class="cta-go">시작하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="pad week">
+        <div class="row-between">
+          <p class="slabel">이번 주 자주 쓴 단어</p>
+          <button class="more" id="go-log">기록 전체 보기</button>
+        </div>
+        <div class="words-mini" id="home-words"></div>
+        <div class="breadth">
+          <div>
+            <p class="slabel">내 어휘 폭</p>
+            <p class="breadth-num" id="home-breadth">15<span>개</span></p>
+          </div>
+          <div class="dots" id="home-dots"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tab">
+      <button class="tab-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.5V19h11V9.5"/></svg>
+        <span>홈</span>
+      </button>
+      <button class="tab-item" id="tab-log">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+        <span>기록</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ═════════ 1단계 몸 ═════════ -->
+  <section class="screen" id="s-body">
+    <header class="pad topbar">
+      <button class="icon-btn" data-go="home" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="steps"><i class="on"></i><i></i><i></i></div>
+      <span class="step-txt">1 / 3</span>
+    </header>
+
+    <div class="pad head">
+      <p class="eyebrow">1단계 · 몸 먼저</p>
+      <h1>단어가 안 떠오르면<br>몸부터 봐요</h1>
+      <p class="sub">어디가 먼저 반응하는지 짚어 보세요.<br>여러 곳이어도 괜찮아요.</p>
+    </div>
+
+    <div class="figure-wrap">
+      <svg class="figure" id="figure" viewBox="150 0 150 456" fill="none" aria-label="몸 지도">
+        <defs>
+          <linearGradient id="bodyFill" x1="0" y1="0" x2="0.3" y2="1">
+            <stop offset="0" stop-color="#EFE4CF"/>
+            <stop offset="0.55" stop-color="#E7D8BD"/>
+            <stop offset="1" stop-color="#DFCDAF"/>
+          </linearGradient>
+          <filter id="soft" x="-40%" y="-120%" width="180%" height="340%">
+            <feGaussianBlur stdDeviation="3.4"/>
+          </filter>
+        </defs>
+        <ellipse cx="234" cy="448" rx="40" ry="5.5" fill="#CDB894" opacity=".26" filter="url(#soft)"/>
+        <g transform="translate(142.08)" fill-rule="evenodd" class="fig-shape">
+          <path d="m80.464 46.312c2.879 5.759 1.241 10.697 0.521 16.455-7.475 6.998-31.078 3.504-34.891 9.753-7.947 12.037-32.768 47.87-33.012 58.78 0.292 9.58 20.009 44.25 31.403 56.01 2.711 0.6 7.019 1.03 8.741-0.39 0.898-4.93 1.165-8.9 2.209-12.63-1.445-0.85-3.172-0.19-5.263-0.06-5.79-7.04-11.969-33.65-13.056-40.28 5.266-9.52 8.786-21.77 17.701-35.794 2.478 18.584 7.906 47.884 5.562 58.894-19.574 42.67 3.037 130.68 3.622 146.86-6.45 30.65 9.279 90.59 9.678 96.15-0.428 5.14-3.491 8.94-1.545 12.12-2.603 11.04-4.497 15.03-2.337 21.51 2.159 6.48 17.766 8.09 20.767 4.1 0.934-6.07-0.608-21.38-2.767-24.26 1.148-2.46 2.541-11.11 0.197-18.52-2.757-9.48 5.825-63.07-0.775-78.04 0.841-3.4 2.173-14.49 2.187-19.44-0.804-2.97 0.48-35.1 2-60.19 1.527 25.12 2.807 57.43 2 60.41-2.879 2.88 0.518 18.51 2.6 21.5-2.052 6.29 3.223 66.5 7.494 73.5-2.34 7.41 0.29 14.82 1.44 17.28-2.16 2.88-4.53 19.84-3.6 25.91 3 4 19.44 0.73 21.6-5.75s-0.98-8.4-3.58-19.44c1.94-3.19-0.74-10.7-1.17-15.84 0.4-5.56 8.72-58.48 2.27-89.96-1.06-14.53 25.84-107.34 3.9-147.96 0.91-12.1-0.43-42.54 2.15-60.036-0.72 6.476 2.52 48.076 7.21 60.426-3.17 15.23 1.75 57.89-1.13 62.21-1.23 5.14-1.41 13.64-1.95 20.15 3.6-2.16 3.05-4.59 5.24-3.18 2.6 5.13-5.81 10.99-5.84 15.54 5.75 0 16.48-7.22 12.34-31.38-0.02-9.69 15.98-62.05 8.29-75.02 2.65-8.42-3.77-60.692-8.82-71.075-3.81-6.249-28-3.814-35.47-10.813-0.72-5.758-3.6-11.522-0.72-17.281 6.47-9.357 6.71-40.116-11.316-40.281-23.263 0.0131-20.359 30.705-13.88 40.062z"/>
+        </g>
+        <g id="parts"></g>
+      </svg>
+    </div>
+
+    <div class="pad parts-row" id="parts-row"></div>
+
+    <div class="pad selected-line empty" id="body-summary">몸의 점을 눌러 보세요</div>
+
+    <div class="pad foot">
+      <button class="btn-primary" id="body-next">다음</button>
+    </div>
+  </section>
+
+  <!-- ═════════ 2단계 세 단어 ═════════ -->
+  <section class="screen" id="s-words">
+    <header class="pad topbar">
+      <button class="icon-btn" data-go="body" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="steps"><i class="done"></i><i class="on"></i><i></i></div>
+      <span class="step-txt">2 / 3</span>
+    </header>
+
+    <div class="pad head words-head">
+      <p class="eyebrow">2단계 · 세 단어로</p>
+      <h1>한 단어로 끝내지 않기</h1>
+    </div>
+
+    <div class="pad tray">
+      <div class="slots" id="slots">
+        <div class="slot" data-i="0"><span class="num">1</span><span class="w"></span></div>
+        <div class="slot" data-i="1"><span class="num">2</span><span class="w"></span></div>
+        <div class="slot" data-i="2"><span class="num">3</span><span class="w"></span></div>
+      </div>
+      <p class="tray-hint" id="tray-hint">세 개를 고르면 다음으로 넘어갈 수 있어요</p>
+    </div>
+
+    <div class="pad cats" id="cats"></div>
+
+    <div class="scroll pad words-scroll" style="padding-top:0">
+      <div class="write-row" id="write-row">
+        <input class="write-field" id="write-field" type="text" maxlength="12" placeholder="떠오른 단어를 그대로 적어 보세요">
+        <button class="write-add" id="write-add">담기</button>
+      </div>
+      <div class="wordgrid" id="grid"></div>
+      <div class="hintcard">
+        <div class="hint-txt">
+          <p>단어가 잘 안 떠오를 때</p>
+          <span>몸에서 먼저 느껴지는 곳을 짚으면 단어가 쉬워져요.</span>
+        </div>
+        <button class="hint-btn" data-go="body">몸 보기</button>
+      </div>
+
+      <div class="quick">
+        <p class="slabel">이번 주 자주 쓴 단어</p>
+        <div class="words-mini" id="quick-words"></div>
+      </div>
+    </div>
+
+    <div class="pad foot">
+      <button class="btn-primary" id="words-next" disabled>세 개를 고르면 넘어갈 수 있어요</button>
+    </div>
+  </section>
+
+  <!-- ═════════ 3단계 한 줄 ═════════ -->
+  <section class="screen" id="s-note">
+    <header class="pad topbar">
+      <button class="icon-btn" data-go="words" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="steps"><i class="done"></i><i class="done"></i><i class="on"></i></div>
+      <span class="step-txt">3 / 3</span>
+    </header>
+
+    <div class="pad head note-head">
+      <p class="eyebrow">3단계 · 한 줄 남기기</p>
+      <h1>이 세 단어는<br>어디서 왔을까요?</h1>
+    </div>
+
+    <div class="pad words-line" id="note-words"></div>
+
+    <div class="pad">
+      <div class="note-box">
+        <textarea id="note-input" placeholder="짧아도 괜찮아요. 방금 있었던 일 한 줄."></textarea>
+      </div>
+      <p class="note-help">비워 두고 기록해도 괜찮아요.</p>
+      <span class="body-echo" id="note-body" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="6" r="3.2"/><path d="M6 20c0-3.6 2.7-6.2 6-6.2s6 2.6 6 6.2"/></svg>
+        <span></span>
+      </span>
+
+      <div class="examples">
+        <p class="ex-label">이런 한 줄도 좋아요</p>
+        <div class="ex-list">
+          <button class="ex">말을 못 꺼내서 아쉬웠다</button>
+          <button class="ex">그냥 다 피곤했다</button>
+          <button class="ex">아이가 웃어서 마음이 놓였다</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pad foot" style="margin-top:auto">
+      <p class="privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>
+        기록은 나만 볼 수 있어요
+      </p>
+      <button class="btn-primary" id="note-save">기록하기</button>
+      <button class="btn-ghost" id="note-skip">건너뛰고 기록하기</button>
+    </div>
+  </section>
+
+  <!-- ═════════ 저장 완료 ═════════ -->
+  <section class="screen" id="s-saved">
+    <div class="saved">
+      <div class="done-ring">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+      </div>
+      <h2 id="saved-title">오늘 2/2 완료</h2>
+      <p class="lead" id="saved-lead">세 단어로 남긴 오늘의 마음이 쌓였어요.</p>
+      <div class="saved-words" id="saved-words"></div>
+      <div class="count">
+        <div><b id="saved-streak">5</b><em>연속</em></div>
+        <div><b id="saved-breadth">18</b><em>어휘 폭</em></div>
+      </div>
+      <p class="foot-line" id="saved-memo"></p>
+      <p class="next-hint">다음 기록은 내일 아침에 이어가요</p>
+      <div class="saved-actions">
+        <button class="btn-primary" data-go="log">기록 보기</button>
+        <button class="btn-ghost" data-go="home">홈으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 기록 ═════════ -->
+  <section class="screen" id="s-log">
+    <div class="scroll">
+      <div class="pad log-head">
+        <h1>기록</h1>
+        <span class="week" id="log-week">12월 8일 — 14일</span>
+      </div>
+
+      <div class="pad">
+        <div class="card vocab">
+          <div class="vocab-main">
+            <p class="slabel">이번 주 어휘 폭</p>
+            <p class="vocab-num" id="log-breadth">15<span>개</span></p>
+            <p class="vocab-delta" id="log-delta">지난주보다 3개 늘었어요</p>
+          </div>
+          <div class="bars4" id="log-bars"></div>
+        </div>
+      </div>
+
+      <div class="pad freq">
+        <div class="row-between">
+          <p class="slabel">자주 쓴 단어</p>
+          <span class="more" id="log-count">이번 주 7회</span>
+        </div>
+        <div id="log-freq"></div>
+      </div>
+
+      <div class="pad timeline">
+        <p class="slabel">최근 기록</p>
+        <div id="log-tl"></div>
+      </div>
+      <div class="pad log-foot">
+        <button class="link-btn" id="reset-open">모든 기록 지우기</button>
+        <p class="foot-note">기록은 이 기기 브라우저에만 저장돼요</p>
+      </div>
+    </div>
+
+    <nav class="tab">
+      <button class="tab-item" data-go="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6.5 9.5V19h11V9.5"/></svg>
+        <span>홈</span>
+      </button>
+      <button class="tab-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+        <span>기록</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ═════════ 초기화 확인 (2단계) ═════════ -->
+  <div class="modal" id="reset-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-back" id="reset-back"></div>
+    <div class="modal-card">
+      <p class="eyebrow" id="reset-eyebrow">1 / 2 · 확인</p>
+      <h2 id="reset-title">기록을 모두 지울까요?</h2>
+      <p class="sub" id="reset-desc"></p>
+      <div class="modal-actions">
+        <button class="btn-danger" id="reset-confirm">계속</button>
+        <button class="btn-ghost" id="reset-cancel">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</div>
+
+<script>
+/* ────────── 감정 단어 사전 (7범주 · 69개) ────────── */
+const DICT = {
+  "불편한": ["답답함","찜찜함","거북함","어색함","막막함","갑갑함","무거움","어정쩡함","불편함","뜨악함"],
+  "가라앉는": ["우울함","허무함","무기력","쓸쓸함","지침","속상함","실망","초라함","체념","눈물겨움"],
+  "초조한": ["조마조마","안절부절","긴장됨","재촉받는","마음 졸임","두근거림","불안함","다급함","애가 탐","떨림"],
+  "화나는": ["짜증","분함","억울함","부글거림","치밀어오름","불쾌함","적대감","경직됨","못마땅함","속 터짐"],
+  "서운한": ["섭섭함","서운함","외로움","소외감","밀려남","아쉬움","그리움","보고픔","삐침"],
+  "편안한": ["안도","나른함","포근함","여유로움","평온","느긋함","편안함","따뜻함","개운함","고요함"],
+  "벅찬": ["뿌듯함","감격","설렘","기쁨","감사","벅차오름","흥분됨","뭉클함","자랑스러움","충만함"]
+};
+
+const BODY_PARTS = [
+  {id:"head",  label:"머리", x:235, y:30,  side:"c"},
+  {id:"neck",  label:"목",   x:235, y:66,  side:"c"},
+  {id:"sh",    label:"어깨", x:197, y:92,  side:"l"},
+  {id:"chest", label:"가슴", x:235, y:122, side:"c"},
+  {id:"belly", label:"배",   x:235, y:196, side:"c"},
+  {id:"hand",  label:"손",   x:282, y:236, side:"l"}
+];
+
+/* ────────── 저장소 (이 기기 localStorage) ────────── */
+const KEY = "hangyeol-v1";
+const emptyDB = () => ({ sessions: [], created: Date.now() });
+let db = null;
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const p = JSON.parse(raw); if(p && Array.isArray(p.sessions)) return p; }
+  }catch(e){}
+  const fresh = emptyDB();
+  try{ localStorage.setItem(KEY, JSON.stringify(fresh)); }catch(e){}
+  return fresh;
+}
+function saveDB(){ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){} }
+db = load();
+
+/* ────────── 날짜 도우미 ────────── */
+const WD = ["일","월","화","수","목","금","토"];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const todayISO = () => iso(new Date());
+function addDays(isoStr, n){ const [y,m,d]=isoStr.split("-").map(Number); const dt=new Date(y,m-1,d); dt.setDate(dt.getDate()+n); return dt; }
+function weekStart(isoStr){ const dt = addDays(isoStr,0); const dow=(dt.getDay()+6)%7; dt.setDate(dt.getDate()-dow); return iso(dt); } // 월요일
+function inWeek(dateStr, start){ return dateStr>=start && dateStr<=iso(addDays(start,6)); }
+function fmtShort(dateStr){ const [y,m,d]=dateStr.split("-").map(Number); return `${m}.${String(d).padStart(2,"0")}`; }
+function weekLabel(start){ const s=addDays(start,0), e=addDays(start,6); return `${s.getMonth()+1}월 ${s.getDate()}일 — ${e.getDate()}일`; }
+function dowOf(dateStr){ const [y,m,d]=dateStr.split("-").map(Number); return WD[new Date(y,m-1,d).getDay()]; }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ────────── 계산 ────────── */
+function thisWeek(){ return weekStart(todayISO()); }
+function sessionsOf(start){ return db.sessions.filter(s=>inWeek(s.date,start)).sort((a,b)=> (a.date+a.time).localeCompare(b.date+b.time)); }
+function distinctWords(list){ const set = new Set(); list.forEach(s=>s.words.forEach(w=>set.add(w))); return set; }
+function topWords(list, n){
+  const map = new Map();
+  list.forEach(s=>s.words.forEach(w=>map.set(w,(map.get(w)||0)+1)));
+  return [...map.entries()].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0])).slice(0,n);
+}
+function todayCount(){ const t = todayISO(); return db.sessions.filter(s=>s.date===t).length; }
+function streak(){
+  let n = 0, cur = todayISO();
+  if(!db.sessions.some(s=>s.date===cur)) cur = iso(addDays(cur,-1));
+  while(db.sessions.some(s=>s.date===cur)){ n++; cur = iso(addDays(cur,-1)); }
+  return n;
+}
+function weekDistincts(){
+  const ws = thisWeek();
+  const arr = [];
+  for(let i=3;i>=0;i--){ arr.push(distinctWords(sessionsOf(iso(addDays(ws,-7*i)))).size); }
+  return arr;
+}
+
+/* ────────── 내비게이션 ────────── */
+const SCREENS = {home:"s-home", body:"s-body", words:"s-words", note:"s-note", log:"s-log", saved:"s-saved"};
+function go(name, push=true){
+  Object.values(SCREENS).forEach(id=>document.getElementById(id).classList.remove("active"));
+  document.getElementById(SCREENS[name]).classList.add("active");
+  document.querySelectorAll(".scroll").forEach(el=>el.scrollTop=0);
+  if(push && location.hash !== "#"+name) history.replaceState(null,"","#"+name);
+  if(name==="home") renderHome();
+  if(name==="log") renderLog();
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+document.getElementById("tab-log").addEventListener("click",()=>go("log"));
+document.getElementById("go-log").addEventListener("click",()=>go("log"));
+
+/* ────────── 홈 ────────── */
+function renderHome(){
+  const now = new Date();
+  document.getElementById("home-date").textContent = `${now.getMonth()+1}월 ${now.getDate()}일 · ${WD[now.getDay()]}요일`;
+  const hh = now.getHours();
+  const part = hh<6?"새벽":hh<12?"아침":hh<17?"오후":hh<21?"저녁":"밤";
+  document.getElementById("home-time").textContent = `${part} ${hh>=6 ? (hh%12||12) : hh}시`;
+
+  const tc = todayCount();
+  document.getElementById("st-today").innerHTML = `${Math.min(tc,2)}<i>/2</i>`;
+  document.getElementById("cta-kicker").textContent = tc===0 ? "오늘의 첫 번째 기록" : tc===1 ? "두 번째 기록" : "오늘은 다 채웠어요";
+  document.getElementById("st-week").innerHTML = `${sessionsOf(thisWeek()).length}<i>회</i>`;
+  document.getElementById("st-streak").innerHTML = `${streak()}<i>일</i>`;
+
+  const list = sessionsOf(thisWeek());
+  const top = topWords(list,3);
+  document.getElementById("home-words").innerHTML = top.length
+    ? top.map(([w,c])=>`<span class="mini-chip">${esc(w)}<u>${c}</u></span>`).join("")
+    : `<span class="mini-empty">아직 쌓인 단어가 없어요</span>`;
+  const breadth = distinctWords(list).size;
+  document.getElementById("home-breadth").innerHTML = `${breadth}<span>개</span>`;
+  const dots = Math.min(breadth, 24);
+  document.getElementById("home-dots").innerHTML = Array.from({length:24},(_,i)=>
+    `<i class="${i<dots?"on":""}"></i>`).join("");
+}
+
+/* ────────── 1단계 · 몸 ────────── */
+const session = { body:new Set(), cat:"불편한", picked:[], custom:[], note:"" };
+function buildBody(){
+  const g = document.getElementById("parts");
+  g.innerHTML = BODY_PARTS.map(p=>`
+    <g class="part" data-part="${p.id}" role="button" tabindex="0" aria-label="${p.label}">
+      <circle class="halo" cx="${p.x}" cy="${p.y}" r="12.5"/>
+      <circle class="ring" cx="${p.x}" cy="${p.y}" r="7.6"/>
+      <circle class="dot" cx="${p.x}" cy="${p.y}" r="4.4"/>
+      <circle class="hit" cx="${p.x}" cy="${p.y}" r="21"/>
+    </g>`).join("");
+  document.getElementById("parts-row").innerHTML = BODY_PARTS.map(p=>
+    `<button class="pill" data-part="${p.id}">${p.label}</button>`).join("");
+  document.querySelectorAll("[data-part]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const id = el.dataset.part;
+      if(session.body.has(id)) session.body.delete(id); else session.body.add(id);
+      syncBody();
+    });
+  });
+}
+function syncBody(){
+  document.querySelectorAll("[data-part]").forEach(el=>{
+    const on = session.body.has(el.dataset.part);
+    el.classList.toggle("on", on);
+    if(el.tagName === "g") el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  renderBodySummary();
+}
+function renderBodySummary(){
+  const box = document.getElementById("body-summary");
+  const names = BODY_PARTS.filter(p=>session.body.has(p.id)).map(p=>p.label);
+  if(!names.length){ box.className="pad selected-line empty"; box.textContent="몸의 점을 눌러 보세요"; }
+  else { box.className="pad selected-line"; box.innerHTML = `<b>${names.join(" · ")}</b>에서 반응이 왔어요`; }
+}
+
+/* ────────── 2단계 · 세 단어 ────────── */
+function buildCats(){
+  document.getElementById("cats").innerHTML = Object.keys(DICT).map(c=>
+    `<button class="cat${c===session.cat?" on":""}" data-cat="${c}">${c}</button>`).join("");
+  document.getElementById("cats").querySelectorAll(".cat").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      session.cat = b.dataset.cat;
+      document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("on", x.dataset.cat===session.cat));
+      renderGrid();
+    });
+  });
+}
+function renderGrid(){
+  const base = DICT[session.cat];
+  const extra = session.custom.filter(w=>!base.includes(w));
+  const words = [...base, ...extra];
+  document.getElementById("grid").innerHTML =
+    words.map(w=>{
+      const idx = session.picked.indexOf(w);
+      const own = extra.includes(w) ? " own" : "";
+      return `<button class="wchip${idx>-1?" on":""}${own}" data-w="${esc(w)}">${idx>-1?`<span class="ord">${idx+1}</span>`:""}${esc(w)}</button>`;
+    }).join("") +
+    `<button class="wchip write" id="btn-write">+ 직접 쓰기</button>`;
+  document.getElementById("grid").querySelectorAll(".wchip[data-w]").forEach(b=>{
+    b.addEventListener("click", ()=>toggleWord(b.dataset.w));
+  });
+  document.getElementById("btn-write").addEventListener("click", ()=>{
+    const row = document.getElementById("write-row");
+    row.style.display = "flex";
+    document.getElementById("write-field").focus();
+  });
+  renderQuick();
+}
+function renderQuick(){
+  const el = document.getElementById("quick-words");
+  if(!el) return;
+  const top = topWords(sessionsOf(thisWeek()), 4);
+  const wrap = el.closest(".quick");
+  if(wrap) wrap.style.display = top.length ? "" : "none";
+  el.innerHTML = top.map(([w,c])=>
+    `<button class="qchip${session.picked.includes(w)?" on":""}" data-q="${esc(w)}">${esc(w)}<u>${c}</u></button>`).join("");
+  el.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click", ()=>toggleWord(b.dataset.q)));
+}
+function toggleWord(w){
+  const i = session.picked.indexOf(w);
+  if(i>-1) session.picked.splice(i,1);
+  else if(session.picked.length<3) session.picked.push(w);
+  else { flashHint(); return; }
+  renderSlots(); renderGrid();
+}
+let hintLock = false;
+function flashHint(){
+  if(hintLock) return; hintLock = true;
+  const hint = document.getElementById("tray-hint");
+  const prev = hint.textContent;
+  hint.textContent = "세 개까지만 담을 수 있어요";
+  hint.style.color = "#B4674C";
+  setTimeout(()=>{ hint.textContent = prev; hint.style.color=""; hintLock=false; }, 1400);
+}
+function renderSlots(){
+  document.querySelectorAll(".slot").forEach((el,i)=>{
+    const w = session.picked[i];
+    el.classList.toggle("filled", !!w);
+    el.querySelector(".w").textContent = w || "";
+  });
+  const n = session.picked.length;
+  const hint = document.getElementById("tray-hint");
+  const btn = document.getElementById("words-next");
+  if(n===3){ hint.textContent="세 단어가 모였어요"; hint.classList.add("ok"); btn.disabled=false; btn.textContent="다음"; }
+  else { hint.textContent = n===0 ? "세 개를 고르면 다음으로 넘어갈 수 있어요" : `한 개 더 골라 주세요 · ${n}/3`; hint.classList.remove("ok"); btn.disabled=true; btn.textContent="세 개를 고르면 넘어갈 수 있어요"; }
+}
+function addCustomWord(){
+  const input = document.getElementById("write-field");
+  const v = input.value.trim().replace(/\s+/g," ").slice(0,12);
+  if(!v) return;
+  if(session.picked.length>=3){ flashHint(); return; }
+  const all = DICT[session.cat];
+  if(!all.includes(v) && !session.custom.includes(v)) session.custom.push(v);
+  if(!session.picked.includes(v)) session.picked.push(v);
+  input.value = "";
+  document.getElementById("write-row").style.display="none";
+  renderSlots(); renderGrid();
+}
+document.getElementById("write-add").addEventListener("click", addCustomWord);
+document.getElementById("write-field").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); addCustomWord(); }});
+
+/* ────────── 3단계 · 한 줄 ────────── */
+function renderNote(){
+  document.getElementById("note-words").innerHTML =
+    session.picked.map((w,i)=>`${i?`<i></i>`:""}<b>${esc(w)}</b>`).join("");
+  const names = BODY_PARTS.filter(p=>session.body.has(p.id)).map(p=>p.label);
+  const echo = document.getElementById("note-body");
+  if(names.length){ echo.style.display="inline-flex"; echo.querySelector("span").textContent = `${names.join(" · ")}이 먼저 반응했어요`; }
+  else echo.style.display="none";
+}
+function commit(){
+  if(session.picked.length !== 3) return;
+  const note = document.getElementById("note-input").value.trim().slice(0,200);
+  const now = new Date();
+  db.sessions.push({date:todayISO(), time:`${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`,
+                    words:session.picked.slice(), note, body:[...session.body]});
+  saveDB();
+  const tc = todayCount();
+  document.getElementById("saved-title").textContent = `오늘 ${Math.min(tc,2)}/2 완료`;
+  document.getElementById("saved-words").innerHTML = session.picked.map(w=>`<span class="mini-chip">${esc(w)}</span>`).join("");
+  document.getElementById("saved-streak").textContent = streak();
+  document.getElementById("saved-breadth").textContent = distinctWords(sessionsOf(thisWeek())).size;
+  document.getElementById("saved-memo").textContent = note ? `“${note}”` : "한 줄은 다음에 남겨도 괜찮아요";
+  go("saved");
+}
+
+/* ────────── 기록 ────────── */
+function renderLog(){
+  const ws = thisWeek();
+  document.getElementById("log-week").textContent = weekLabel(ws);
+  const list = sessionsOf(ws);
+  const breadth = distinctWords(list).size;
+  const hist = weekDistincts();
+  const prev = hist[2];
+  document.getElementById("log-breadth").innerHTML = `${breadth}<span>개</span>`;
+  if(!db.sessions.length){
+    document.getElementById("log-delta").textContent = "첫 기록을 남기면 여기서 자라요";
+  } else {
+    const diff = breadth - prev;
+    document.getElementById("log-delta").textContent = diff>0 ? `지난주보다 ${diff}개 늘었어요` : diff===0 ? "지난주와 같아요" : `지난주보다 ${-diff}개 적어요`;
+  }
+  const max = Math.max(...hist,1);
+  const labels = ["1주","2주","3주","4주"];
+  document.getElementById("log-bars").innerHTML = hist.map((v,i)=>
+    `<div class="b4 ${i===3?"cur":""}"><span class="v">${v}</span><div class="bar" style="height:${v?Math.max(6, Math.round(v/max*46)):4}px"></div><em>${labels[i]}</em></div>`).join("");
+  document.getElementById("log-count").textContent = `이번 주 ${list.length}회`;
+
+  const top = topWords(list,5);
+  const tmax = Math.max(...top.map(t=>t[1]),1);
+  document.getElementById("log-freq").innerHTML = top.length
+    ? top.map(([w,c])=>
+      `<div class="frow"><span class="w">${esc(w)}</span><span class="track"><i style="width:${Math.round(c/tmax*100)}%"></i></span><span class="n">${c}</span></div>`).join("")
+    : `<p class="empty-note">기록을 남기면 자주 쓴 단어가 여기 모여요</p>`;
+
+  const recent = db.sessions.slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,20);
+  document.getElementById("log-tl").innerHTML = recent.length
+    ? recent.map(s=>`<div class="tl">
+        <div class="meta">${fmtShort(s.date)} ${dowOf(s.date)} · ${s.time}</div>
+        <div class="words">${s.words.map(w=>`<span>${esc(w)}</span>`).join("")}</div>
+        <p class="memo ${s.note?"":"empty"}">${s.note ? esc(s.note) : "한 줄은 비워 두었어요"}</p>
+      </div>`).join("")
+    : `<div class="empty-card">
+        <p>아직 기록이 없어요.<br>지금 느낌을 세 단어로 남겨 볼까요?</p>
+        <button class="btn-soft" id="empty-start">지금 기록하기</button>
+      </div>`;
+  const eb = document.getElementById("empty-start");
+  if(eb) eb.addEventListener("click", startSession);
+}
+
+/* ────────── 초기화 (2단계 확인) ────────── */
+const modal = document.getElementById("reset-modal");
+let resetStep = 0;
+function paintReset(){
+  const n = db.sessions.length;
+  const eb = document.getElementById("reset-eyebrow");
+  const title = document.getElementById("reset-title");
+  const desc = document.getElementById("reset-desc");
+  const btn = document.getElementById("reset-confirm");
+  if(resetStep === 1){
+    eb.textContent = "1 / 2 · 확인";
+    title.textContent = n ? `기록 ${n}건을 모두 지울까요?` : "저장된 기록이 없어요";
+    desc.textContent = n ? "이 기기에 저장된 세 단어 기록과 어휘 폭, 연속 일수가 모두 사라져요." : "지울 기록이 없어요. 오늘 느낌을 남겨 보세요.";
+    btn.textContent = n ? "계속" : "닫기";
+  } else {
+    eb.textContent = "2 / 2 · 마지막 확인";
+    title.textContent = "정말 지울까요?";
+    desc.textContent = "지운 기록은 되돌릴 수 없어요.";
+    btn.textContent = "모두 지우기";
+  }
+}
+function openReset(){ resetStep = 1; paintReset(); modal.hidden = false; }
+function closeReset(){ modal.hidden = true; resetStep = 0; }
+document.getElementById("reset-open").addEventListener("click", openReset);
+document.getElementById("reset-cancel").addEventListener("click", closeReset);
+document.getElementById("reset-back").addEventListener("click", closeReset);
+document.getElementById("reset-confirm").addEventListener("click", ()=>{
+  if(resetStep === 1){
+    if(!db.sessions.length){ closeReset(); return; }
+    resetStep = 2; paintReset(); return;
+  }
+  db = emptyDB(); saveDB();
+  closeReset();
+  renderHome(); renderLog();
+  go("home");
+  toast("기록을 모두 지웠어요");
+});
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape" && !modal.hidden) closeReset();
+});
+
+/* ────────── 토스트 ────────── */
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 1900);
+}
+
+/* ────────── 흐름 연결 ────────── */
+function startSession(){
+  session.body.clear(); session.picked = []; session.custom = []; session.cat = "불편한"; session.note = "";
+  document.getElementById("note-input").value = "";
+  document.getElementById("write-row").style.display = "none";
+  document.getElementById("write-field").value = "";
+  buildCats(); syncBody(); renderSlots(); renderGrid();
+  go("body");
+}
+document.getElementById("go-body").addEventListener("click", startSession);
+document.getElementById("body-next").addEventListener("click", ()=>{ renderSlots(); renderGrid(); go("words"); });
+document.getElementById("words-next").addEventListener("click", ()=>{ if(session.picked.length!==3) return; renderNote(); go("note"); });
+document.getElementById("note-save").addEventListener("click", commit);
+document.getElementById("note-skip").addEventListener("click", ()=>{ document.getElementById("note-input").value=""; commit(); });
+document.querySelectorAll(".ex").forEach(b=>b.addEventListener("click", ()=>{
+  const ta = document.getElementById("note-input");
+  ta.value = b.textContent.trim();
+  ta.focus();
+}));
+
+/* ────────── PWA ────────── */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+
+/* ────────── 시작 ────────── */
+buildBody(); buildCats(); renderGrid(); renderSlots(); renderHome();
+const startHash = (location.hash||"#home").slice(1);
+go(SCREENS[startHash] ? startHash : "home", false);
+</script>
+</body>
+</html>
