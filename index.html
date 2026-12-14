@@ -1620,7 +1620,9 @@ function vgStartListening(which){
     vgRec.continuous = false;
     vgRec.interimResults = true;
     vgRec.maxAlternatives = 1;
+    let started = false;
     vgRec.onstart = () => {
+      started = true;
       if(vg.which === which && vg.phase === "arming"){
         vgSetPhase(which, "listening");
         vgSetLive(which, "듣는 중이에요 · 편하게 말씀하세요");
@@ -1637,18 +1639,29 @@ function vgStartListening(which){
       if(final.trim()){ vgHeardFinal = true; vgHandleHeard(which, final.trim()); }
     };
     vgRec.onerror = (e) => {
-      if(e.error === "not-allowed" || e.error === "service-not-allowed"){
-        vg.micDenied = true;
-        vgFallback(which, "마이크를 쓸 수 없어 화면에서 고를게요");
-      }
+      const blocked = e.error === "not-allowed" || e.error === "service-not-allowed";
+      if(blocked) vg.micDenied = true;
+      if(vg.which !== which) return;
+      vgSetPhase(which, "idle");
+      vgSetLive(which, blocked
+        ? "마이크를 쓸 수 없어요 · 주소창에서 허용하거나 화면에서 골라 주세요"
+        : "음성 인식이 잠시 안 되네요 · 화면에서 골라 주세요", false);
     };
     vgRec.onend = () => {
-      if(vg.which === which && vg.phase === "listening" && !vgHeardFinal){
+      if(vg.which === which && (vg.phase === "listening" || vg.phase === "arming") && !vgHeardFinal){
         vgSetPhase(which, "idle");
         vgSetLive(which, "아직 못 들었어요. 다시 말하거나 화면에서 골라 주세요", false);
       }
     };
     vgRec.start();
+    /* 마이크가 아예 응답하지 않는 환경(권한 창이 안 뜨거나 서비스가 막힌 경우) */
+    setTimeout(() => {
+      if(started || vg.which !== which) return;
+      if(vg.phase !== "arming" && vg.phase !== "listening") return;
+      vgStopListening();
+      vgSetPhase(which, "idle");
+      vgSetLive(which, "마이크가 응답하지 않아요 · 아래에서 골라 주세요", false);
+    }, 2600);
   }catch(e){ vgFallback(which, "마이크를 열지 못했어요"); }
 }
 function vgPreflightMic(){
