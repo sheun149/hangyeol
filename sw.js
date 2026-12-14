@@ -1,7 +1,7 @@
 /* 한결 — Network-First 서비스 워커
    항상 네트워크를 먼저 시도하고, 실패하면 캐시로 응답한다.
    (새 버전을 올리면 다음 접속에서 바로 반영되고, 지하철처럼 끊겨도 열린다.) */
-const CACHE = "hangyeol-v1";
+const CACHE = "hangyeol-v2-voice";
 const ASSETS = [
   "./",
   "./index.html",
@@ -13,6 +13,7 @@ const ASSETS = [
   "./icons/apple-touch-icon-180.png",
   "./icons/favicon-32.png"
 ];
+/* v2 (2026-12-14): 음성 가이드(보이스 가이드) 통합 — 캐시를 새로 받아 폰에 바로 반영 */
 
 self.addEventListener("install", event => {
   event.waitUntil(

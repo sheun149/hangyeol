@@ -311,6 +311,160 @@ button.more{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){
   .modal-back,.modal-card,.done-ring{animation:none}
 }
+
+/* ══════════ 음성 가이드 (보이스 가이드) ══════════ */
+.vg-top{display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px;padding-top:12px;flex:0 0 auto}
+.vg-tag{margin-left:auto;padding:4px 10px;border-radius:999px;background:rgba(255,252,247,.8);border:1px solid var(--line);font-size:10.5px;letter-spacing:.03em;color:var(--muted)}
+.vg-stepper{display:flex;align-items:center;justify-content:center;flex:1;min-width:0}
+.vg-step{display:flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.01em;color:#B3A896;font-weight:540;white-space:nowrap}
+.vg-step i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#EEE5D6;color:#A79C8A;font-style:normal;font-size:9px;font-weight:640;font-variant-numeric:tabular-nums}
+.vg-step.on{color:var(--sage-deep);font-weight:620}
+.vg-step.on i{background:var(--sage-deep);color:#FDFBF5}
+.vg-step.done{color:var(--sage)}
+.vg-step.done i{background:var(--sage-soft);color:var(--sage-deep)}
+.vg-step-line{width:10px;height:1px;background:var(--line-2);margin:0 4px;flex:0 0 auto}
+.vg-step-line.filled{background:rgba(124,149,131,.45)}
+
+/* ── 시작 화면 ── */
+.vg-start-scroll{flex:1;min-height:0;display:flex;flex-direction:column}
+.vg-start-orb{display:grid;place-items:center;height:184px;margin-top:6px;flex:0 0 auto}
+.vg-orb{position:relative;width:118px;height:118px;display:grid;place-items:center}
+.vg-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(124,149,131,.26);animation:vgBreathe 8s ease-in-out infinite}
+.vg-ring.r2{inset:-14px;border-color:rgba(124,149,131,.15);animation-delay:.15s}
+.vg-ring.r3{inset:-28px;border-color:rgba(124,149,131,.08);animation-delay:.3s}
+@keyframes vgBreathe{0%,100%{transform:scale(.94);opacity:.55}40%,60%{transform:scale(1.05);opacity:1}}
+.vg-orb-core{position:relative;width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 50% 36%,#FFFDF8 30%,#EEF4EC 66%,#E2ECE0 100%);box-shadow:0 0 0 1px rgba(124,149,131,.18),0 20px 40px -26px rgba(84,116,95,.6);transition:box-shadow .4s ease;color:var(--sage-deep)}
+.vg-orb-core svg{width:27px;height:27px}
+.vg-breath{margin:0;font-size:8.5px;letter-spacing:.07em;color:rgba(84,116,95,.62);font-weight:560;height:11px;line-height:11px;transition:opacity .3s}
+.vg-breath.hide{opacity:0}
+.vg-orb.listening .vg-orb-core{animation:vgGlow 2.4s ease-in-out infinite}
+@keyframes vgGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(124,149,131,.22),0 0 0 0 rgba(124,149,131,.16),0 20px 40px -26px rgba(84,116,95,.6)}
+  50%{box-shadow:0 0 0 1px rgba(124,149,131,.34),0 0 0 14px rgba(124,149,131,.07),0 20px 40px -26px rgba(84,116,95,.6)}
+}
+.vg-orb.listening .vg-ring{animation-duration:5.2s;border-color:rgba(124,149,131,.38)}
+.vg-orb.idle .vg-ring{animation-play-state:paused;transform:scale(.96);opacity:.4}
+.vg-start-copy{padding-top:10px;text-align:center}
+.vg-start-copy h1{font-size:27px;line-height:1.36}
+.vg-start-copy .sub{margin-top:11px;font-size:13px;line-height:1.7}
+.vg-rows{margin-top:20px;display:flex;flex-direction:column}
+.vg-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.vg-row:last-child{border-bottom:0}
+.vg-row .num{flex:0 0 auto;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sage-soft);color:var(--sage-deep);font-size:11px;font-weight:640}
+.vg-row b{font-size:13.5px;font-weight:580;letter-spacing:-.015em}
+.vg-row span:last-child{margin-left:auto;font-size:11.5px;color:var(--muted);letter-spacing:-.01em;text-align:right}
+.vg-start-foot{padding-top:16px;padding-bottom:24px;flex:0 0 auto}
+.vg-mic-big{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:56px;border-radius:19px;background:var(--sage-deep);color:#FDFBF5;font-size:15px;font-weight:600;letter-spacing:-.01em;box-shadow:0 16px 30px -20px rgba(84,116,95,.95);transition:transform .18s ease}
+.vg-mic-big:active{transform:scale(.985)}
+.vg-mic-big svg{width:19px;height:19px}
+.vg-ghost{display:block;width:100%;margin-top:8px;height:38px;font-size:12.5px;color:var(--muted);letter-spacing:.005em}
+.vg-link{display:block;width:100%;margin-top:2px;height:34px;font-size:11.5px;color:#A79C8A;letter-spacing:.005em;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(63,54,42,.16)}
+.vg-foot-note{margin:6px 0 0;text-align:center;font-size:10.5px;line-height:1.6;color:#B3A896;letter-spacing:.005em}
+
+/* ── 안내 자막 카드 ── */
+.vg-scroll{flex:1;min-height:0;display:flex;flex-direction:column}
+.vg-say{position:relative;z-index:2;margin-top:14px;border-radius:20px;background:rgba(255,252,247,.85);border:1px solid var(--line);padding:13px 15px 12px;box-shadow:0 12px 28px -28px rgba(90,70,45,.7)}
+.vg-say-top{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.vg-say-top > svg{width:13px;height:13px;color:var(--clay)}
+.vg-say-kicker{font-size:10px;font-weight:600;letter-spacing:.05em;color:var(--clay)}
+.vg-again{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);letter-spacing:.01em}
+.vg-again svg{width:12px;height:12px;color:var(--muted)}
+.vg-say p{margin:0;font-size:12.5px;line-height:1.66;color:var(--ink-2);letter-spacing:-.012em}
+.vg-say p b{font-weight:620;color:var(--ink)}
+.vg-say.playing p{color:var(--ink)}
+
+/* ── 마이크 상태 배너 ── */
+.vg-micbar{display:flex;align-items:center;gap:9px;margin-top:14px;padding:12px 15px;border-radius:17px;background:rgba(233,240,231,.72);border:1px solid rgba(124,149,131,.22);transition:background .3s ease,border-color .3s ease}
+.vg-micbar .dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#C7BDAC;transition:background .3s}
+.vg-micbar b{font-size:12.5px;font-weight:600;letter-spacing:-.012em;color:var(--ink-2)}
+.vg-micbar .vg-hint{margin-left:auto;font-size:10.5px;color:#8B8275;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:132px}
+.vg-micbar.listening{background:rgba(233,240,231,.95);border-color:rgba(124,149,131,.34)}
+.vg-micbar.listening .dot{background:var(--sage);animation:vgPulse 1.5s ease-in-out infinite}
+.vg-micbar.listening b{color:var(--sage-deep)}
+.vg-micbar.retry{cursor:pointer;background:rgba(255,252,247,.6);border-color:var(--line-2)}
+.vg-micbar.retry .dot{background:#C7BDAC;opacity:.7}
+.vg-micbar.wait .dot{background:var(--clay)}
+.vg-micbar.wait b{color:#8C5339}
+@keyframes vgPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.45}}
+.vg-levels{display:flex;align-items:flex-end;gap:2.5px;height:14px;margin-left:1px;opacity:0;transition:opacity .3s}
+.vg-micbar.listening .vg-levels{opacity:.9}
+.vg-levels i{width:2.5px;border-radius:2px;background:var(--sage);height:5px;animation:vgLev 1.2s ease-in-out infinite}
+.vg-levels i:nth-child(1){animation-delay:0s;height:4px}
+.vg-levels i:nth-child(2){animation-delay:.15s;height:9px}
+.vg-levels i:nth-child(3){animation-delay:.3s;height:13px}
+.vg-levels i:nth-child(4){animation-delay:.45s;height:7px}
+.vg-levels i:nth-child(5){animation-delay:.6s;height:10px}
+@keyframes vgLev{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+
+/* ── 실시간 인식 자막 ── */
+.vg-live{margin-top:10px;min-height:34px;padding:9px 13px;border-radius:13px;background:rgba(255,252,247,.6);border:1px dashed var(--line-2);font-size:12.5px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;transition:opacity .25s ease}
+.vg-live::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--sage);opacity:.5}
+.vg-live .q{color:var(--ink);font-weight:540}
+.vg-live .caret{display:inline-block;width:1.5px;height:13px;background:var(--sage);margin-left:2px;vertical-align:-2px;animation:vgBlink 1.1s steps(1) infinite}
+@keyframes vgBlink{0%,50%{opacity:1}50.1%,100%{opacity:0}}
+.vg-live.heard{border-style:solid;background:rgba(233,240,231,.6);border-color:rgba(124,149,131,.28)}
+.vg-live.heard::before{background:var(--sage-deep);opacity:1}
+
+/* ── 칩 폴백 ── */
+.vg-orb-wrap{display:flex;align-items:center;justify-content:center;height:164px;flex:0 0 auto}
+.vg-orb-wrap.sm{height:120px}
+.vg-chips-block{margin-top:12px}
+.vg-chips-block.pin{margin-top:auto;padding-top:14px;padding-bottom:6px}
+.vg-chips-head{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
+.vg-chips-label{margin:0;font-size:10.5px;letter-spacing:.03em;color:var(--muted);display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.vg-chips-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.vg-skip{flex:0 0 auto;font-size:10.5px;color:#B3A896;letter-spacing:.005em;white-space:nowrap}
+.vg-chips{display:flex;flex-wrap:wrap;gap:7px}
+.vg-chip{padding:10px 14px;border-radius:14px;font-size:12.5px;font-weight:500;letter-spacing:-.015em;color:var(--ink-2);background:rgba(255,252,247,.85);border:1px solid var(--line);transition:transform .16s ease,background .2s ease,border-color .2s ease,color .2s ease}
+.vg-chip:active{transform:scale(.96)}
+.vg-chip.on{background:var(--sage-soft);border-color:rgba(124,149,131,.4);color:var(--sage-deep);font-weight:600}
+
+/* ── 담긴 감정 · 몸 메아리 ── */
+.vg-picked-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.vg-picked-row[hidden]{display:none}
+.vg-picked-lab{flex:0 0 auto;font-size:10.5px;letter-spacing:.03em;color:var(--muted)}
+.vg-picked-list{display:flex;flex-wrap:wrap;gap:6px}
+.vg-picked-list .p{display:inline-flex;align-items:baseline;gap:4px;padding:7px 12px;border-radius:999px;background:var(--sage-soft);border:1px solid rgba(124,149,131,.32);font-size:12.5px;font-weight:600;color:var(--sage-deep);letter-spacing:-.015em;animation:vgPop .3s cubic-bezier(.2,.9,.3,1.2) both}
+.vg-picked-list .p u{text-decoration:none;font-size:10px;font-weight:500;color:rgba(84,116,95,.72)}
+@keyframes vgPop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.vg-echo{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 12px;border-radius:999px;background:rgba(124,149,131,.10);font-size:11.5px;color:var(--sage-deep);letter-spacing:-.01em}
+.vg-echo svg{width:12px;height:12px;flex:0 0 auto}
+.vg-echo b{font-weight:600}
+
+/* ── 기록 완료 ── */
+#s-vdone .scroll{display:flex;flex-direction:column}
+.vg-done-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;min-height:0;padding:14px 30px 0}
+.vg-done-wrap h2{margin-top:20px;font-size:21px}
+.vg-done-lead{margin:10px 0 0;font-size:12.5px;line-height:1.72;color:var(--ink-2);letter-spacing:-.01em}
+.vg-summary{margin-top:20px;width:100%;padding:15px 16px;border-radius:20px;text-align:left;background:linear-gradient(168deg,#FFFDF8,#F6EFE2);border:1px solid rgba(63,54,42,.06);box-shadow:0 18px 40px -34px rgba(90,70,45,.6)}
+.vg-sum-row{display:flex;gap:10px;align-items:flex-start}
+.vg-sum-row + .vg-sum-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.vg-sum-ico{flex:0 0 auto;width:18px;height:18px;color:var(--clay);margin-top:1px}
+.vg-sum-ico svg{width:18px;height:18px}
+.vg-sum-lab{display:block;font-size:10px;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.vg-sum-words{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.vg-sum-words span{padding:6px 11px;border-radius:9px;background:rgba(255,252,247,.95);border:1px solid rgba(124,149,131,.26);font-size:12.5px;font-weight:600;color:var(--sage-deep)}
+.vg-sum-words span u{text-decoration:none;font-size:10px;font-weight:500;color:rgba(84,116,95,.7)}
+.vg-sum-words span.empty{border-color:var(--line);color:var(--muted);font-weight:500}
+.vg-done-actions{width:100%;margin-top:18px;padding-bottom:22px}
+.vg-saved-note{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 0 10px;font-size:10.5px;color:#A79C8A;letter-spacing:.005em}
+.vg-saved-note svg{width:11px;height:11px}
+.vg-split{display:flex;gap:6px}
+.vg-split .btn-ghost{margin-top:0;flex:1;height:38px;border-radius:12px;font-size:12.5px;color:var(--ink-2);background:rgba(255,252,247,.55);border:1px solid var(--line)}
+.vg-split .btn-ghost + .btn-ghost{border-left:1px solid var(--line)}
+
+/* 홈 CTA 아래 보조 진입 */
+.cta-sub{margin:9px 0 0;font-size:12.5px;line-height:1.62;color:var(--ink-2);letter-spacing:-.01em}
+.cta-go svg.mic{width:14px;height:14px;margin-right:1px}
+.cta-alt{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:9px;height:44px;border-radius:16px;font-size:13px;font-weight:540;letter-spacing:-.01em;color:var(--sage-deep);background:rgba(255,252,247,.62);border:1px solid rgba(124,149,131,.22);transition:background .2s ease}
+.cta-alt:active{background:var(--sage-soft)}
+.cta-alt svg{width:14px;height:14px}
+
+@media (max-width:430px){
+  .vg-top{height:calc(60px + env(safe-area-inset-top,0px));padding-top:calc(12px + env(safe-area-inset-top,0px))}
+  .vg-start-foot{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  .vg-done-actions{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -341,7 +495,7 @@ button.more{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
       </div>
 
       <div class="pad">
-        <button class="cta" id="go-body">
+        <button class="cta" id="go-voice">
           <div class="cta-art">
             <svg viewBox="0 0 212 96" fill="none">
               <circle cx="84" cy="48" r="27" stroke="#7C9583" stroke-opacity=".55" fill="#7C9583" fill-opacity=".10"/>
@@ -356,9 +510,16 @@ button.more{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
           </div>
           <p class="cta-kicker" id="cta-kicker">두 번째 기록</p>
           <h2>지금 느낌,<br>30초만 들여다보기</h2>
-          <span class="cta-go">시작하기
+          <p class="cta-sub">눈 감고 목소리 안내만 따라오세요</p>
+          <span class="cta-go">
+            <svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+            음성 가이드 시작
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
           </span>
+        </button>
+        <button class="cta-alt" id="go-body">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3.2"/><path d="M6 20c0-3.6 2.7-6.2 6-6.2s6 2.6 6 6.2"/></svg>
+          말 없이 직접 골라서 기록하기
         </button>
       </div>
 
@@ -604,6 +765,258 @@ button.more{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
     </nav>
   </section>
 
+
+  <!-- ═════════ 음성 가이드 · 시작 ═════════ -->
+  <section class="screen" id="s-vstart">
+    <header class="pad vg-top">
+      <button class="icon-btn" data-go="home" aria-label="홈으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="vg-tag">음성 가이드</span>
+    </header>
+
+    <div class="scroll vg-start-scroll">
+      <div class="vg-start-orb" aria-hidden="true">
+        <div class="vg-orb">
+          <span class="vg-ring r1"></span><span class="vg-ring r2"></span><span class="vg-ring r3"></span>
+          <span class="vg-orb-core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="pad vg-start-copy">
+        <h1>눈을 감고,<br>목소리만 따라오세요</h1>
+        <p class="sub">화면을 보지 않아도 괜찮아요.<br>안내가 천천히, 한 걸음씩 이끌어 드립니다.</p>
+      </div>
+
+      <div class="pad vg-rows">
+        <div class="vg-row"><span class="num">1</span><b>몸 확인</b><span>어디가 불편한지 말해요</span></div>
+        <div class="vg-row"><span class="num">2</span><b>기분 확인</b><span>가까운 감정을 말해요</span></div>
+        <div class="vg-row"><span class="num">3</span><b>기록 완료</b><span>오늘의 마음을 담아 드려요</span></div>
+      </div>
+    </div>
+
+    <div class="pad vg-start-foot">
+      <button class="vg-mic-big" id="vs-start">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        음성 가이드 시작하기
+      </button>
+      <button class="vg-ghost" id="vs-quiet">소리 없이, 화면으로만 하기</button>
+      <button class="vg-link" id="vs-manual">말 없이 직접 골라서 기록하기</button>
+      <p class="vg-foot-note">누르면 목소리와 마이크가 한 번에 켜져요 · 조용한 곳에서 이어폰을 권해요</p>
+    </div>
+  </section>
+
+  <!-- ═════════ 음성 가이드 · 1단계 몸 ═════════ -->
+  <section class="screen" id="s-vbody">
+    <header class="pad vg-top">
+      <button class="icon-btn" id="vb-back" aria-label="처음으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="vg-stepper" aria-label="진행 단계">
+        <span class="vg-step on"><i>1</i>몸 확인</span>
+        <span class="vg-step-line"></span>
+        <span class="vg-step"><i>2</i>기분 확인</span>
+        <span class="vg-step-line"></span>
+        <span class="vg-step"><i>3</i>기록 완료</span>
+      </div>
+      <button class="icon-btn vg-sound" id="vb-sound" aria-label="소리 끄기"></button>
+    </header>
+
+    <div class="scroll vg-scroll">
+      <div class="pad" style="padding-top:2px">
+        <p class="eyebrow">1단계 · 몸 확인</p>
+        <h1>지금, 몸이 먼저<br>말해 줄 거예요</h1>
+      </div>
+
+      <div class="pad">
+        <div class="vg-say" id="vb-say">
+          <div class="vg-say-top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
+            <span class="vg-say-kicker">음성 안내</span>
+            <button class="vg-again" id="vb-again">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 19v-5h5"/></svg>
+              다시 듣기
+            </button>
+          </div>
+          <p id="vb-say-text">자, 이제 내 감정을 알아보는 시간입니다. 잠시 눈을 감아 주세요. 깊게 심호흡을 하시고, 몸 전체를 천천히 확인해 보세요.</p>
+        </div>
+      </div>
+
+      <div class="vg-orb-wrap">
+        <div class="vg-orb" id="vb-orb" aria-hidden="true">
+          <span class="vg-ring r1"></span><span class="vg-ring r2"></span><span class="vg-ring r3"></span>
+          <span class="vg-orb-core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+            <p class="vg-breath" id="vb-breath">들이쉬세요</p>
+          </span>
+        </div>
+      </div>
+
+      <div class="pad">
+        <div class="vg-micbar" id="vb-micbar">
+          <span class="dot"></span>
+          <b id="vb-miclabel">안내를 듣고 있어요</b>
+          <span class="vg-levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="vg-hint" id="vb-michint">잠시만요</span>
+        </div>
+        <div class="vg-live" id="vb-live" aria-live="polite">
+          <span id="vb-live-text">아직 듣기 전이에요</span>
+        </div>
+      </div>
+
+      <div class="pad vg-chips-block pin">
+        <div class="vg-chips-head">
+          <p class="vg-chips-label">말이 안 잡히면 여기서 골라요</p>
+          <button class="vg-skip" id="vb-skip">몸은 괜찮아요 · 건너뛰기</button>
+        </div>
+        <div class="vg-chips" id="vb-chips"></div>
+      </div>
+    </div>
+
+    <div class="pad foot">
+      <button class="btn-primary" id="vb-next" disabled>다음 · 기분 확인</button>
+      <p class="vg-foot-note">말씀하신 내용은 이 기기에만 저장돼요</p>
+    </div>
+  </section>
+
+  <!-- ═════════ 음성 가이드 · 2단계 기분 ═════════ -->
+  <section class="screen" id="s-vemo">
+    <header class="pad vg-top">
+      <button class="icon-btn" id="ve-back" aria-label="몸 확인으로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="vg-stepper" aria-label="진행 단계">
+        <span class="vg-step done"><i>✓</i>몸 확인</span>
+        <span class="vg-step-line filled"></span>
+        <span class="vg-step on"><i>2</i>기분 확인</span>
+        <span class="vg-step-line"></span>
+        <span class="vg-step"><i>3</i>기록 완료</span>
+      </div>
+      <button class="icon-btn vg-sound" id="ve-sound" aria-label="소리 끄기"></button>
+    </header>
+
+    <div class="scroll vg-scroll">
+      <div class="pad" style="padding-top:2px">
+        <p class="eyebrow">2단계 · 기분 확인</p>
+        <h1>지금 마음은<br>어떤 결인가요</h1>
+        <div class="vg-echo" id="ve-echo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg>
+          <span><b>몸</b> · <span id="ve-echo-txt">아직 담기 전</span></span>
+        </div>
+      </div>
+
+      <div class="pad">
+        <div class="vg-say" id="ve-say">
+          <div class="vg-say-top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
+            <span class="vg-say-kicker">음성 안내</span>
+            <button class="vg-again" id="ve-again">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 19v-5h5"/></svg>
+              다시 듣기
+            </button>
+          </div>
+          <p id="ve-say-text">잘 느끼셨어요. 지금 마음속 기분은 어떤가요?</p>
+        </div>
+      </div>
+
+      <div class="vg-orb-wrap sm">
+        <div class="vg-orb" id="ve-orb" aria-hidden="true">
+          <span class="vg-ring r1"></span><span class="vg-ring r2"></span><span class="vg-ring r3"></span>
+          <span class="vg-orb-core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+            <p class="vg-breath hide" id="ve-breath">들이쉬세요</p>
+          </span>
+        </div>
+      </div>
+
+      <div class="pad">
+        <div class="vg-micbar" id="ve-micbar">
+          <span class="dot"></span>
+          <b id="ve-miclabel">안내를 듣고 있어요</b>
+          <span class="vg-levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="vg-hint" id="ve-michint">잠시만요</span>
+        </div>
+        <div class="vg-live" id="ve-live" aria-live="polite">
+          <span id="ve-live-text">아직 듣기 전이에요</span>
+        </div>
+        <div class="vg-picked-row" id="ve-picked-row" hidden>
+          <span class="vg-picked-lab">담긴 감정</span>
+          <div class="vg-picked-list" id="ve-picked"></div>
+        </div>
+      </div>
+
+      <div class="pad vg-chips-block pin">
+        <p class="vg-chips-label">가까운 감정을 골라도 돼요 · 최대 3개</p>
+        <div class="vg-chips" id="ve-chips"></div>
+      </div>
+    </div>
+
+    <div class="pad foot">
+      <button class="btn-primary" id="ve-next" disabled>이대로 기록하기</button>
+      <p class="vg-foot-note">하나만 골라도 충분해요 · 최대 세 개까지 담겨요</p>
+    </div>
+  </section>
+
+  <!-- ═════════ 음성 가이드 · 3단계 기록 완료 ═════════ -->
+  <section class="screen" id="s-vdone">
+    <header class="pad vg-top">
+      <span class="icon-btn" style="visibility:hidden" aria-hidden="true"></span>
+      <div class="vg-stepper" aria-label="진행 단계">
+        <span class="vg-step done"><i>✓</i>몸 확인</span>
+        <span class="vg-step-line filled"></span>
+        <span class="vg-step done"><i>✓</i>기분 확인</span>
+        <span class="vg-step-line filled"></span>
+        <span class="vg-step on"><i>3</i>기록 완료</span>
+      </div>
+      <button class="icon-btn vg-sound" id="vd-sound" aria-label="소리 끄기"></button>
+    </header>
+
+    <div class="scroll">
+      <div class="vg-done-wrap">
+        <div class="done-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>
+        </div>
+        <h2>오늘의 마음,<br>잘 담아 두었어요</h2>
+        <p class="vg-done-lead" id="vd-lead">눈을 뜨셔도 좋아요.<br>방금 말씀하신 대로 적어 두었습니다.</p>
+
+        <div class="vg-summary">
+          <div class="vg-sum-row">
+            <span class="vg-sum-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.6v7.2"/><path d="M8.4 10.4 12 9l3.6 1.4"/><path d="M9.6 21l2.4-6 2.4 6"/></svg>
+            </span>
+            <div style="flex:1;min-width:0">
+              <span class="vg-sum-lab">몸에서 느낀 것</span>
+              <div class="vg-sum-words" id="vd-body-words"></div>
+            </div>
+          </div>
+          <div class="vg-sum-row">
+            <span class="vg-sum-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg>
+            </span>
+            <div style="flex:1;min-width:0">
+              <span class="vg-sum-lab">마음에 가까웠던 결</span>
+              <div class="vg-sum-words" id="vd-emo-words"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vg-done-actions">
+          <p class="vg-saved-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>
+            이 기기에만 저장돼요 · <span id="vd-when">오늘 저녁</span>
+          </p>
+          <button class="btn-primary" data-go="home">홈으로 돌아가기</button>
+          <div class="vg-split">
+            <button class="btn-ghost" data-go="log">기록 보기</button>
+            <button class="btn-ghost" id="vd-again">한 번 더, 천천히</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═════════ 초기화 확인 (2단계) ═════════ -->
   <div class="modal" id="reset-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reset-title">
     <div class="modal-back" id="reset-back"></div>
@@ -695,7 +1108,8 @@ function weekDistincts(){
 }
 
 /* ────────── 내비게이션 ────────── */
-const SCREENS = {home:"s-home", body:"s-body", words:"s-words", note:"s-note", log:"s-log", saved:"s-saved"};
+const SCREENS = {home:"s-home", body:"s-body", words:"s-words", note:"s-note", log:"s-log", saved:"s-saved",
+                vstart:"s-vstart", vbody:"s-vbody", vemo:"s-vemo", vdone:"s-vdone"};
 function go(name, push=true){
   Object.values(SCREENS).forEach(id=>document.getElementById(id).classList.remove("active"));
   document.getElementById(SCREENS[name]).classList.add("active");
@@ -912,9 +1326,9 @@ function renderLog(){
   const recent = db.sessions.slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,20);
   document.getElementById("log-tl").innerHTML = recent.length
     ? recent.map(s=>`<div class="tl">
-        <div class="meta">${fmtShort(s.date)} ${dowOf(s.date)} · ${s.time}</div>
+        <div class="meta">${fmtShort(s.date)} ${dowOf(s.date)} · ${s.time}${s.src==="voice"?" · 음성":""}</div>
         <div class="words">${s.words.map(w=>`<span>${esc(w)}</span>`).join("")}</div>
-        <p class="memo ${s.note?"":"empty"}">${s.note ? esc(s.note) : "한 줄은 비워 두었어요"}</p>
+        <p class="memo ${s.note?"":"empty"}">${s.note ? esc(s.note) : (s.src==="voice" && s.body && s.body.length ? "몸: " + esc(s.body.join(" · ")) : "한 줄은 비워 두었어요")}</p>
       </div>`).join("")
     : `<div class="empty-card">
         <p>아직 기록이 없어요.<br>지금 느낌을 세 단어로 남겨 볼까요?</p>
@@ -994,6 +1408,583 @@ document.querySelectorAll(".ex").forEach(b=>b.addEventListener("click", ()=>{
   ta.value = b.textContent.trim();
   ta.focus();
 }));
+
+/* ════════════════════ 음성 가이드 ════════════════════
+   눈을 감고 목소리 안내만 따라가며 말로 기록하는 흐름.
+   결과는 기존 기록과 같은 저장소(hangyeol-v1)에 쌓여 기록 탭·통계에 그대로 이어집니다. */
+const VG_NARR = {
+  body: "자, 이제 내 감정을 알아보는 시간입니다. 잠시 눈을 감아 주세요. 깊게 심호흡을 하시고, 몸 전체를 천천히 확인해 보세요. 어디 불편하거나 긴장된 곳이 있나요? 예를 들어 목, 어깨, 가슴, 허리 중에 느껴지는 곳이 있을까요?",
+  bodyPrompt: "이제 편하게 말씀해 주세요. 목이 뻐근하다, 어깨가 굳었다처럼 느껴지는 대로요.",
+  bodyAck: "잘 들었어요. 그 느낌, 충분히 그럴 수 있어요.",
+  emo: "잘 느끼셨어요. 지금 마음속 기분은 어떤가요? 예를 들어 답답함, 초조함, 막막함, 쓸쓸함, 기대감, 홀가분함, 차분함 중에서 가까운 느낌이 있을까요?",
+  emoPrompt: "가까운 감정을 하나, 둘, 편하게 말씀해 주세요.",
+  emoAck: "고맙습니다. 그 마음도 오늘의 한 조각이에요."
+};
+
+/* 음성 안내에서 나열하는 감정 단어 + 말에서 알아듣는 표현 */
+const VG_EMO_LIST = ["답답함","초조함","막막함","쓸쓸함","기대감","홀가분함","차분함"];
+const VG_EXTRA_EMO = ["후련함"];
+const VG_EMO_ALIAS = {
+  "답답":"답답함","갑갑":"갑갑함","찜찜":"찜찜함","거북":"거북함","어색":"어색함","막막":"막막함","무거":"무거움","불편":"불편함",
+  "우울":"우울함","허무":"허무함","무기력":"무기력","쓸쓸":"쓸쓸함","서운":"서운함","섭섭":"섭섭함","외로":"외로움","아쉬":"아쉬움","그리":"그리움",
+  "초조":"초조함","조마":"조마조마","안절부절":"안절부절","긴장":"긴장됨","조급":"다급함","불안":"불안함","다급":"다급함","두근":"두근거림","떨림":"떨림","떨려":"떨림",
+  "짜증":"짜증","분함":"분함","화남":"화나는","억울":"억울함","불쾌":"불쾌함","경직":"경직됨",
+  "편안":"편안함","안도":"안도","평온":"평온","차분":"차분함","고요":"고요함","여유":"여유로움","포근":"포근함","따뜻":"따뜻함","개운":"개운함","나른":"나른함",
+  "설렘":"설렘","기대":"기대감","기쁨":"기쁨","감사":"감사","뿌듯":"뿌듯함","벅차":"벅차오름","홀가분":"홀가분함","후련":"후련함","뭉클":"뭉클함","충만":"충만함","흥분":"흥분됨"
+};
+
+/* 몸 부위 + 말에서 알아듣는 표현 */
+const VG_BODY_LIST = ["목","어깨","가슴","허리","등","배","머리","팔","손","다리","무릎","발"];
+const VG_BODY_ALIAS = {
+  "목덜미":"목","어께":"어깨","어깨죽지":"어깨","가슴골":"가슴","명치":"가슴","등허리":"허리","허벅지":"다리","종아리":"다리","발목":"발","손목":"손","팔꿈치":"팔","무릅":"무릎","뒷목":"목","옆구리":"허리","골반":"허리"
+};
+const VG_SENSES = [
+  { re:/뻐근|뻣뻣|굳|결리|결려|뭉친|뭉쳐/, word:"뻐근함", verb:"뻐근하다" },
+  { re:/아프|아파|아픈|쑤시|따갑|찌릿|욱신/, word:"아픔", verb:"아프다" },
+  { re:/무거|묵직|처진|늘어/, word:"무거움", verb:"무겁다" },
+  { re:/긴장|조이|조여|당긴|당겨/, word:"긴장됨", verb:"긴장된다" },
+  { re:/저리|저릿|감각이 없/, word:"저림", verb:"저리다" },
+  { re:/답답|막힌|막혀/, word:"답답함", verb:"답답하다" }
+];
+
+const VGSR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const vg = {
+  phase:"idle",        // idle | narrating | arming | listening | heard
+  which:null,          // body | emotion
+  muted:false,
+  bodyParts:[],
+  bodyRaw:"",
+  emotions:[],
+  emotionRaw:"",
+  micDenied:false
+};
+let vgRec = null, vgHeardFinal = false;
+
+/* ── 오디오 (잔잔한 차임) ── */
+let vgCtx = null;
+function vgAudio(){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    if(!vgCtx) vgCtx = new AC();
+    if(vgCtx.state === "suspended") vgCtx.resume();
+    return vgCtx;
+  }catch(e){ return null; }
+}
+function vgTone(freq, vol, at, dur){
+  try{
+    const c = vgAudio(); if(!c || c.state === "closed") return;
+    const t0 = c.currentTime + at;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.22);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }catch(e){}
+}
+/* 명상용 잔잔한 차임: 528Hz → 5도 위, 아주 낮은 볼륨 */
+function vgChime(strong){
+  if(vg.muted) return;
+  const v = strong ? 0.13 : 0.10;
+  vgTone(528, v, 0, 2.2);
+  vgTone(792, v * 0.42, 0.42, 2.0);
+  vgTone(1056, v * 0.12, 0.02, 1.4);
+  try{ navigator.vibrate && navigator.vibrate(18); }catch(e){}
+}
+
+/* ── 음성 안내(TTS) ── */
+let vgVoice = null, vgSpeakTok = 0;
+function vgPickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices() || [];
+  const ko = vs.filter(v => /^ko([-_]|$)/i.test(v.lang || ""));
+  vgVoice = ko.find(v => /female|여성|Yuna|Sora|Google/i.test(v.name)) || ko[0] || null;
+}
+if("speechSynthesis" in window){
+  vgPickVoice();
+  speechSynthesis.onvoiceschanged = vgPickVoice;
+}
+function vgFmtSay(t){
+  return t.replace(/(눈을 감아 주세요|깊게 심호흡|편하게 말씀해 주세요|잘 들었어요)/g, "<b>$1</b>");
+}
+function vgSayBox(which){ return document.querySelector(which === "emotion" ? "#ve-say" : "#vb-say"); }
+function vgSpeak(text, onend){
+  const tok = ++vgSpeakTok;
+  vgStopListening();
+  const cap = document.querySelector(vg.which === "emotion" ? "#ve-say-text" : "#vb-say-text");
+  const box = vgSayBox(vg.which);
+  if(cap && box){ cap.innerHTML = vgFmtSay(text); box.classList.add("playing"); }
+  const finish = () => { if(tok === vgSpeakTok && onend) onend(); };
+  if(vg.muted || !("speechSynthesis" in window)){
+    /* 소리를 끈 경우: 자막을 읽는 속도에 맞춰 다음으로 */
+    setTimeout(finish, Math.min(9000, 700 + text.length * 60));
+    return;
+  }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ko-KR"; u.rate = 0.9; u.pitch = 1.0; u.volume = 1;
+  if(vgVoice) u.voice = vgVoice;
+  let done = false, wd1 = null, wd2 = null;
+  const settle = () => {
+    if(done) return;
+    done = true; clearTimeout(wd1); clearTimeout(wd2); finish();
+  };
+  u.onend = settle; u.onerror = settle;
+  /* 발화가 시작되지 않는 환경이면 자막 페이스로 넘어가고,
+     실제로 말하기 시작하면 문장 길이에 맞춰 넉넉히 기다린다. */
+  wd1 = setTimeout(settle, 1200 + text.length * 110);
+  u.onstart = () => {
+    clearTimeout(wd1);
+    wd2 = setTimeout(settle, 5000 + text.length * 230);
+  };
+  setTimeout(() => {
+    if(tok !== vgSpeakTok) return;
+    try{ speechSynthesis.speak(u); }catch(e){ settle(); }
+  }, 50);
+}
+function vgStopSpeak(){
+  vgSpeakTok++;
+  try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
+}
+function vgQuiet(){ vgStopSpeak(); vgStopListening(); }
+
+/* ── 마이크 상태 표시 ── */
+function vgSetPhase(which, phase){
+  vg.which = which; vg.phase = phase;
+  const isE = which === "emotion";
+  const bar = document.querySelector(isE ? "#ve-micbar" : "#vb-micbar");
+  const label = document.querySelector(isE ? "#ve-miclabel" : "#vb-miclabel");
+  const hint = document.querySelector(isE ? "#ve-michint" : "#vb-michint");
+  const orb = document.querySelector(isE ? "#ve-orb" : "#vb-orb");
+  const breath = document.querySelector(isE ? "#ve-breath" : "#vb-breath");
+  if(!bar || !label || !hint || !orb || !breath) return;
+  bar.classList.remove("listening","wait","retry");
+  orb.classList.remove("listening","idle");
+  if(phase === "listening"){
+    bar.classList.add("listening");
+    label.textContent = "듣고 있어요";
+    hint.textContent = "편하게 말씀하세요";
+    orb.classList.add("listening");
+    breath.classList.add("hide");
+  }else if(phase === "arming"){
+    bar.classList.add("wait");
+    label.textContent = "곧 듣기 시작해요";
+    hint.textContent = "차임 소리 후에";
+    orb.classList.add("listening");
+    breath.classList.remove("hide");
+  }else if(phase === "heard"){
+    label.textContent = "잘 들었어요";
+    hint.textContent = "다음으로 넘어가요";
+    orb.classList.add("idle");
+  }else if(phase === "narrating"){
+    label.textContent = "안내를 듣고 있어요";
+    hint.textContent = "잠시만요";
+    orb.classList.add("idle");
+    breath.classList.remove("hide");
+  }else{
+    bar.classList.add("retry");
+    label.textContent = "듣기 멈춤";
+    hint.textContent = "눌러서 다시";
+    orb.classList.add("idle");
+  }
+}
+function vgSetLive(which, text, done){
+  const box = document.querySelector(which === "emotion" ? "#ve-live" : "#vb-live");
+  const el = document.querySelector(which === "emotion" ? "#ve-live-text" : "#vb-live-text");
+  if(!box || !el) return;
+  box.classList.toggle("heard", !!done);
+  el.innerHTML = `<span class="q">${esc(text)}</span>${done ? "" : '<span class="caret"></span>'}`;
+}
+
+/* ── 음성 인식 ── */
+function vgStopListening(){
+  if(vgRec){
+    try{ vgRec.onend = null; vgRec.onresult = null; vgRec.onerror = null; vgRec.stop(); }catch(e){}
+    vgRec = null;
+  }
+}
+function vgFallback(which, reason){
+  vgSetPhase(which, "idle");
+  vgSetLive(which, reason + " · 아래에서 골라 주세요", false);
+}
+function vgStartListening(which){
+  vgHeardFinal = false;
+  if(!VGSR){ vgFallback(which, "이 브라우저는 음성 인식을 지원하지 않아요"); return; }
+  if(vg.micDenied){ vgFallback(which, "마이크 권한이 꺼져 있어요 · 주소창에서 허용해 주세요"); return; }
+  vgStopSpeak();
+  try{
+    vgRec = new VGSR();
+    vgRec.lang = "ko-KR";
+    vgRec.continuous = false;
+    vgRec.interimResults = true;
+    vgRec.maxAlternatives = 1;
+    vgRec.onstart = () => {
+      if(vg.which === which && vg.phase === "arming"){
+        vgSetPhase(which, "listening");
+        vgSetLive(which, "듣는 중이에요 · 편하게 말씀하세요");
+      }
+    };
+    vgRec.onresult = (e) => {
+      let interim = "", final = "";
+      for(let i = e.resultIndex; i < e.results.length; i++){
+        const r = e.results[i];
+        if(r.isFinal) final += r[0].transcript;
+        else interim += r[0].transcript;
+      }
+      if(interim) vgSetLive(which, interim.trim(), false);
+      if(final.trim()){ vgHeardFinal = true; vgHandleHeard(which, final.trim()); }
+    };
+    vgRec.onerror = (e) => {
+      if(e.error === "not-allowed" || e.error === "service-not-allowed"){
+        vg.micDenied = true;
+        vgFallback(which, "마이크를 쓸 수 없어 화면에서 고를게요");
+      }
+    };
+    vgRec.onend = () => {
+      if(vg.which === which && vg.phase === "listening" && !vgHeardFinal){
+        vgSetPhase(which, "idle");
+        vgSetLive(which, "아직 못 들었어요. 다시 말하거나 화면에서 골라 주세요", false);
+      }
+    };
+    vgRec.start();
+  }catch(e){ vgFallback(which, "마이크를 열지 못했어요"); }
+}
+function vgPreflightMic(){
+  if(!VGSR || vg.micDenied) return;
+  try{
+    const r = new VGSR();
+    r.lang = "ko-KR";
+    r.onerror = (e) => {
+      if(e.error === "not-allowed" || e.error === "service-not-allowed") vg.micDenied = true;
+    };
+    r.onstart = () => { setTimeout(() => { try{ r.abort && r.abort(); }catch(e){} }, 350); };
+    r.start();
+  }catch(e){}
+}
+
+/* ── 말에서 몸 부위·느낌 뽑기 ── */
+function vgSenseOf(text){
+  const hit = VG_SENSES.find(s => s.re.test(text));
+  return hit ? { word: hit.word, verb: hit.verb } : { word:"불편함", verb:"불편하다" };
+}
+function vgExtractBody(text){
+  const out = [], seen = new Set();
+  Object.keys(VG_BODY_ALIAS).forEach(alias => {
+    if(text.includes(alias) && !seen.has(VG_BODY_ALIAS[alias])){
+      seen.add(VG_BODY_ALIAS[alias]);
+      out.push({ name: VG_BODY_ALIAS[alias], sense: vgSenseOf(text) });
+    }
+  });
+  VG_BODY_LIST.forEach(name => {
+    if(text.includes(name) && !seen.has(name)){ seen.add(name); out.push({ name, sense: vgSenseOf(text) }); }
+  });
+  return out.slice(0, 4);
+}
+function vgRenderBody(){
+  const box = document.querySelector("#vb-chips");
+  if(!box) return;
+  box.innerHTML = "";
+  VG_BODY_LIST.forEach(name => {
+    const on = vg.bodyParts.some(p => p.name === name);
+    const b = document.createElement("button");
+    b.className = "vg-chip" + (on ? " on" : "");
+    b.type = "button";
+    b.textContent = name;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.addEventListener("click", () => {
+      if(vg.bodyParts.some(p => p.name === name)){
+        vg.bodyParts = vg.bodyParts.filter(p => p.name !== name);
+      }else{
+        vg.bodyParts.push({ name, sense: vgSenseOf("") });
+        vgChime(false);
+      }
+      vgRenderBody();
+      const el = document.querySelector("#vb-live-text");
+      if(vg.bodyParts.length){
+        document.querySelector("#vb-live").classList.add("heard");
+        el.innerHTML = `<span class="q">${esc(vg.bodyParts.map(p => p.name).join(", "))} — 이렇게 담았어요</span>`;
+      }else{
+        document.querySelector("#vb-live").classList.remove("heard");
+        el.textContent = "아직 듣기 전이에요";
+      }
+      vgSyncBodyNext();
+    });
+    box.appendChild(b);
+  });
+  const picked = vg.bodyParts.map(p => p.name).join(" · ");
+  document.querySelector("#vb-live").classList.toggle("heard", vg.bodyParts.length > 0);
+  if(vg.bodyParts.length && !vg.bodyRaw){
+    document.querySelector("#vb-live-text").innerHTML = `<span class="q">${esc(picked)} — 이렇게 담았어요</span>`;
+  }
+  vgSyncBodyNext();
+}
+function vgSyncBodyNext(){
+  const b = document.querySelector("#vb-next");
+  if(b) b.disabled = vg.bodyParts.length === 0;
+}
+
+/* ── 말에서 감정 단어 뽑기 ── */
+function vgExtractEmotions(text){
+  const out = [];
+  const keys = Object.keys(VG_EMO_ALIAS).sort((a,b) => b.length - a.length);
+  keys.forEach(k => {
+    if(text.includes(k)){
+      const w = VG_EMO_ALIAS[k];
+      if(!out.includes(w)) out.push(w);
+    }
+  });
+  VG_EXTRA_EMO.forEach(w => { if(text.includes(w) && !out.includes(w)) out.push(w); });
+  if(!out.length){
+    let w = text.replace(/[.!?~]/g, "").replace(/^(좀|그냥|약간|조금|아무래도|제가|지금)\s+/g, "").trim();
+    w = w.replace(/(것 같아요|같아요|같습니다|합니다|해요|입니다)$/g, "").trim();
+    if(w.length > 12) w = w.slice(0, 12);
+    if(w) out.push(w);
+  }
+  return out.slice(0, 3);
+}
+function vgRenderEmotions(){
+  const box = document.querySelector("#ve-picked");
+  if(!box) return;
+  box.innerHTML = "";
+  vg.emotions.forEach((w, i) => {
+    const p = document.createElement("span");
+    p.className = "p";
+    p.innerHTML = `<u>${i + 1}</u>${esc(w)}`;
+    box.appendChild(p);
+  });
+  document.querySelector("#ve-picked-row").hidden = vg.emotions.length === 0;
+  const all = Array.from(new Set([...VG_EMO_LIST, ...VG_EXTRA_EMO]));
+  const grid = document.querySelector("#ve-chips");
+  grid.innerHTML = "";
+  all.forEach(w => {
+    const on = vg.emotions.includes(w);
+    const b = document.createElement("button");
+    b.className = "vg-chip" + (on ? " on" : "");
+    b.type = "button";
+    b.textContent = w;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.addEventListener("click", () => {
+      if(vg.emotions.includes(w)) vg.emotions = vg.emotions.filter(x => x !== w);
+      else if(vg.emotions.length < 3){ vg.emotions.push(w); vgChime(false); }
+      vgRenderEmotions();
+      vgSyncEmoNext();
+    });
+    grid.appendChild(b);
+  });
+  vgSyncEmoNext();
+}
+function vgSyncEmoNext(){
+  const b = document.querySelector("#ve-next");
+  if(b) b.disabled = vg.emotions.length === 0;
+}
+
+/* ── 인식 결과 처리 ── */
+function vgHandleHeard(which, text){
+  vgStopListening();
+  if(which === "body"){
+    vg.bodyRaw = text;
+    const parts = vgExtractBody(text);
+    if(parts.length) vg.bodyParts = parts;
+    vgRenderBody();
+    vgSetLive("body", text, true);
+    vgSetPhase("body", "heard");
+    if(!parts.length){
+      vgSetLive("body", text + " · 느낌이 잘 안 잡혔어요. 부위를 골라 주세요", true);
+      return;
+    }
+    vgSpeak(VG_NARR.bodyAck, () => { if(vg.which === "body") vgGoEmotion(); });
+    return;
+  }
+  vg.emotionRaw = text;
+  vg.emotions = vgExtractEmotions(text);
+  vgRenderEmotions();
+  vgSetLive("emotion", text, true);
+  vgSetPhase("emotion", "heard");
+  vgSpeak(VG_NARR.emoAck, () => { if(vg.which === "emotion") vgFinish(); });
+}
+
+/* ── 흐름 ── */
+function vgBegin(quiet){
+  vg.muted = !!quiet;
+  vgPreflightMic();
+  vgUpdateSound();
+  vgAudio();
+  try{
+    if("speechSynthesis" in window){
+      const warm = new SpeechSynthesisUtterance(" ");
+      warm.volume = 0; warm.lang = "ko-KR";
+      speechSynthesis.speak(warm);
+    }
+  }catch(e){}
+  vg.bodyParts = []; vg.bodyRaw = "";
+  vg.emotions = []; vg.emotionRaw = "";
+  vgRenderBody(); vgRenderEmotions();
+  go("vbody");
+  vgSetPhase("body", "narrating");
+  vgSetLive("body", "안내를 들은 뒤, 말씀하시면 돼요");
+  vgSpeak(VG_NARR.body, () => vgArm("body"));
+}
+function vgArm(which){
+  vgSetPhase(which, "arming");
+  const cap = document.querySelector(which === "emotion" ? "#ve-say-text" : "#vb-say-text");
+  const box = vgSayBox(which);
+  if(cap) cap.innerHTML = vgFmtSay(which === "emotion" ? VG_NARR.emoPrompt : VG_NARR.bodyPrompt);
+  if(box) box.classList.add("playing");
+  if(vg.muted){
+    vgSetLive(which, "잠시 뒤에 듣기 시작해요 · 편하게 말씀해 주세요");
+  }else{
+    vgSetLive(which, which === "body"
+      ? "차임 소리 뒤에 말씀하시면 돼요"
+      : "차임 소리 뒤에 감정을 말씀하시면 돼요");
+    vgChime(true);
+  }
+  setTimeout(() => {
+    if(vg.which === which && vg.phase === "arming") vgStartListening(which);
+  }, 1100);
+}
+function vgGoEmotion(){
+  go("vemo");
+  const names = vg.bodyParts.map(p => p.name).join(", ");
+  const senses = Array.from(new Set(vg.bodyParts.map(p => p.sense.word))).join(", ");
+  document.querySelector("#ve-echo-txt").textContent = vg.bodyParts.length
+    ? `${names} — ${senses}`
+    : "오늘은 몸의 느낌을 건너뛰었어요";
+  vgRenderEmotions();
+  vgSetPhase("emotion", "narrating");
+  vgSetLive("emotion", "안내를 들은 뒤, 감정을 말씀하시면 돼요");
+  vgSpeak(VG_NARR.emo, () => vgArm("emotion"));
+}
+function vgFinish(){
+  const when = new Date();
+  const hh = when.getHours();
+  const part = hh < 6 ? "새벽" : hh < 12 ? "아침" : hh < 17 ? "오후" : hh < 21 ? "저녁" : "밤";
+  document.querySelector("#vd-when").textContent = `오늘 ${part} ${hh % 12 || 12}시 ${String(when.getMinutes()).padStart(2,"0")}분`;
+  document.querySelector("#vd-body-words").innerHTML = vg.bodyParts.length
+    ? vg.bodyParts.map(p => `<span>${esc(p.name)} <u>${esc(p.sense.word)}</u></span>`).join("")
+    : `<span class="empty">몸의 느낌은 적지 않았어요</span>`;
+  document.querySelector("#vd-emo-words").innerHTML = vg.emotions.length
+    ? vg.emotions.map(w => `<span>${esc(w)}</span>`).join("")
+    : `<span class="empty">오늘은 비워 두었어요</span>`;
+
+  const bodyNames = vgJoinKor(vg.bodyParts.map(p => p.name).slice(0, 3));
+  const bodyPhrase = vg.bodyParts.length
+    ? `몸에서는 ${vgSubjKor(bodyNames)} ${vg.bodyParts[0].sense.verb}고 하셨고`
+    : "";
+  const emoPhrase = vg.emotions.length
+    ? `마음은 ${vgJoinKor(vg.emotions)}에 가까웠어요`
+    : "마음은 천천히 살펴보는 중이에요";
+  const line = bodyPhrase
+    ? `${bodyPhrase}, ${emoPhrase}.`
+    : (vg.emotions.length ? `오늘은 ${vgJoinKor(vg.emotions)}에 가까운 마음이었어요.` : "오늘은 마음을 천천히 살펴보는 중이에요.");
+  document.querySelector("#vd-lead").innerHTML = `눈을 뜨셔도 좋아요.<br>${esc(line)}`;
+
+  vgSave(when);
+  go("vdone");
+  vgSpeak(`오늘 ${line} 이제 눈을 뜨셔도 좋아요. 소중한 기록, 잘 담아 두었습니다.`, () => {});
+}
+/* 한국어 조사: 마지막 글자의 받침 유무 */
+function vgHasJong(word){
+  const c = (word || "").charCodeAt((word || "").length - 1);
+  if(c < 0xAC00 || c > 0xD7A3) return false;
+  return (c - 0xAC00) % 28 !== 0;
+}
+function vgJoinKor(arr){
+  if(!arr.length) return "";
+  if(arr.length === 1) return arr[0];
+  const last = arr[arr.length - 1];
+  const head = arr.slice(0, -1).join(", ");
+  return `${head}${vgHasJong(arr[arr.length - 2]) ? "과" : "와"} ${last}`;
+}
+function vgSubjKor(word){ return word + (vgHasJong(word) ? "이" : "가"); }
+/* 기존 기록(hangyeol-v1)과 같은 모양으로 저장 → 기록 탭·통계에 그대로 */
+function vgSave(when){
+  db.sessions.push({
+    date: iso(when),
+    time: `${String(when.getHours()).padStart(2,"0")}:${String(when.getMinutes()).padStart(2,"0")}`,
+    words: vg.emotions.slice(0, 3),
+    note: (vg.emotionRaw || "").trim().slice(0, 200),
+    body: vg.bodyParts.map(p => p.name),
+    bodySense: vg.bodyParts.map(p => `${p.name} ${p.sense.word}`),
+    src: "voice"
+  });
+  saveDB();
+}
+
+/* ── 소리 토글 ── */
+function vgUpdateSound(){
+  const on = !vg.muted;
+  document.querySelectorAll(".vg-sound").forEach(btn => {
+    btn.innerHTML = on
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></svg>`
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M17 9.5l4 5"/><path d="M21 9.5l-4 5"/></svg>`;
+    btn.classList.toggle("muted", !on);
+    btn.setAttribute("aria-label", on ? "소리 끄기" : "소리 켜기");
+  });
+}
+function vgRetryListen(which){
+  if(vg.which !== which) return;
+  if(vg.phase === "listening" || vg.phase === "arming" || vg.phase === "narrating") return;
+  vgArm(which);
+}
+function vgToggleSound(){
+  vg.muted = !vg.muted;
+  if(vg.muted) vgStopSpeak();
+  vgUpdateSound();
+  if(!vg.muted && vg.phase === "idle") vgChime(false);
+}
+
+/* ── 음성 가이드 이벤트 ── */
+document.querySelector("#vs-start").addEventListener("click", () => vgBegin(false));
+document.querySelector("#vs-quiet").addEventListener("click", () => vgBegin(true));
+document.querySelector("#vs-manual").addEventListener("click", () => { vgQuiet(); startSession(); });
+document.querySelector("#vb-back").addEventListener("click", () => { vgQuiet(); go("vstart"); });
+document.querySelector("#vb-again").addEventListener("click", () => {
+  if(vg.which !== "body") return;
+  vgSetPhase("body", "narrating");
+  vgSpeak(VG_NARR.body, () => vgArm("body"));
+});
+document.querySelector("#vb-next").addEventListener("click", () => { vgQuiet(); vgGoEmotion(); });
+document.querySelector("#vb-skip").addEventListener("click", () => { vgQuiet(); vgGoEmotion(); });
+document.querySelector("#vb-micbar").addEventListener("click", () => vgRetryListen("body"));
+document.querySelector("#ve-micbar").addEventListener("click", () => vgRetryListen("emotion"));
+document.querySelector("#vb-sound").addEventListener("click", vgToggleSound);
+document.querySelector("#ve-sound").addEventListener("click", vgToggleSound);
+document.querySelector("#vd-sound").addEventListener("click", vgToggleSound);
+document.querySelector("#ve-back").addEventListener("click", () => {
+  vgQuiet();
+  go("vbody");
+  vgSetPhase("body", "idle");
+  const t = document.querySelector("#vb-live-text");
+  t.textContent = "몸의 느낌은 이미 담겨 있어요";
+  document.querySelector("#vb-live").classList.toggle("heard", vg.bodyParts.length > 0);
+  vgSyncBodyNext();
+});
+document.querySelector("#ve-again").addEventListener("click", () => {
+  if(vg.which !== "emotion") return;
+  vgSetPhase("emotion", "narrating");
+  vgSpeak(VG_NARR.emo, () => vgArm("emotion"));
+});
+document.querySelector("#ve-next").addEventListener("click", () => { vgQuiet(); vgFinish(); });
+document.querySelector("#vd-again").addEventListener("click", () => { vgQuiet(); vgBegin(vg.muted); });
+document.querySelector("#go-voice").addEventListener("click", () => go("vstart"));
+
+/* ── 호흡 문구 ── */
+let vgBreathTimer = null;
+function vgBreathLoop(){
+  const el = document.querySelector("#vb-breath");
+  if(!el) return;
+  let inhale = true;
+  clearInterval(vgBreathTimer);
+  el.textContent = "들이쉬세요";
+  vgBreathTimer = setInterval(() => {
+    inhale = !inhale;
+    el.textContent = inhale ? "들이쉬세요" : "내쉬세요";
+  }, 4000);
+}
+vgBreathLoop();
+vgUpdateSound();
 
 /* ────────── PWA ────────── */
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
